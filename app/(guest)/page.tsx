@@ -33,6 +33,7 @@ export default async function page() {
   let achivements: any;
   let approval: any;
   let getInTouch: any;
+  let facultySection: any;
 
   if (res) {
     rssFeed = res?.data?.attributes?.RssFeedUrl;
@@ -49,7 +50,11 @@ export default async function page() {
     achivements = res?.data?.attributes?.blocks.filter((x: { __component: string; }) => x.__component === 'blocks.achievement')[0];
     approval = res?.data?.attributes?.blocks.filter((x: { __component: string; }) => x.__component === 'blocks.approval')[0];
     getInTouch = res?.data?.attributes?.blocks.filter((x: { __component: string; }) => x.__component === 'blocks.get-in-touch')[0];
+    facultySection = res?.data?.attributes?.blocks.filter((x: { __component: string; }) => x.__component === 'blocks.faculty-section')[0];
+
   }
+
+  console.log("facultySection", facultySection)
 
   const frontPageBannerImageUrl = frontPageBanner?.image?.data?.attributes?.url;
 
@@ -201,17 +206,18 @@ export default async function page() {
             <div className="flex flex-col items-center gap-5">
                 <div className="flex w-full flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="text-left text-3xl font-semibold leading-tight text-[#101828] sm:text-4xl sm:leading-[44px]">
-                    {InstructorData?.title}
+                    {facultySection?.title}
                   </div>
                   <div className="rounded-[28px] border-2 border-white bg-[#2970fe] px-[18px] py-3 shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)]">
                     <div className="px-0.5 justify-center items-center flex">
-                      <Link href={InstructorData?.button?.href} className="text-white text-base font-semibold font-['Inter'] leading-normal">
-                        {InstructorData?.button?.label}</Link>
+                      <Link href={facultySection?.link?.href} className="text-white text-base font-semibold font-['Inter'] leading-normal">
+                        {facultySection?.link?.label}</Link>
                     </div>
                   </div>
                 </div>
                 <div className="w-full text-left text-lg font-normal leading-7 text-[#475467] sm:text-xl sm:leading-[30px]">
-                  Hear from some of our amazing customers who are automating their finances.</div>
+                  {facultySection?.sub_title}
+                </div>
               </div>
             </div>
 
