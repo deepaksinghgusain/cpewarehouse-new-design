@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { imageUrl } from '@/lib/constants';
 import PaginationComponent from './PaginationComponent';
 import AddToCart from './add-to-cart';
+import { isFacultyFilter, matchesFacultyFilter } from './courseFilters';
 
 
 const SelfStudyCard = ({ courses, filterValue }: { courses: any, filterValue: any }) => {
@@ -42,6 +43,8 @@ const SelfStudyCard = ({ courses, filterValue }: { courses: any, filterValue: an
 
             return Object.entries(filters).every(([key, value]) => {
                 if (value === null || value === undefined || value === '') return true;
+
+                if (isFacultyFilter(key)) return matchesFacultyFilter(course, value);
 
                 const attrKey = keyMap[key] ?? key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
                 let attrVal = course.attributes?.[attrKey];

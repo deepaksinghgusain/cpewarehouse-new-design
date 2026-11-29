@@ -7,6 +7,7 @@ import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 import PaginationComponent from './PaginationComponent';
 import AddToCart from './add-to-cart';
+import { isFacultyFilter, matchesFacultyFilter } from './courseFilters';
 
 const FreeCourseCard = ({ courses, filterValue }: { courses: any, filterValue: any }) => {
 
@@ -41,6 +42,8 @@ const FreeCourseCard = ({ courses, filterValue }: { courses: any, filterValue: a
 
             return Object.entries(filters).every(([key, value]) => {
                 if (value === null || value === undefined || value === '') return true;
+
+                if (isFacultyFilter(key)) return matchesFacultyFilter(course, value);
 
                 const attrKey = keyMap[key] ?? key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
                 let attrVal = course.attributes?.[attrKey];

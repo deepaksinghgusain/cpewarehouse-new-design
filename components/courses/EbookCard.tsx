@@ -5,6 +5,7 @@ import { imageUrl } from '@/lib/constants';
 import Link from 'next/link';
 import PaginationComponent from './PaginationComponent';
 import AddToCart from './add-to-cart';
+import { isFacultyFilter, matchesFacultyFilter } from './courseFilters';
 
 const EbookCard = ({ courses, filterValue }: { courses: any, filterValue: any }) => {
 
@@ -39,6 +40,8 @@ const EbookCard = ({ courses, filterValue }: { courses: any, filterValue: any })
 
             return Object.entries(filters).every(([key, value]) => {
                 if (value === null || value === undefined || value === '') return true;
+
+                if (isFacultyFilter(key)) return matchesFacultyFilter(course, value);
 
                 const attrKey = keyMap[key] ?? key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
                 let attrVal = course.attributes?.[attrKey];
