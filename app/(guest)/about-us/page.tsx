@@ -60,7 +60,9 @@ const AboutPage = async () => {
               <div className="justify-start items-start gap-3 flex">
                 <div className="px-[18px] py-3 bg-white rounded-lg shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border border-[#d0d5dd] justify-center items-center gap-1.5 flex overflow-hidden">
                   <div className="px-0.5 justify-center items-center flex">
-                    <div className="text-[#344054] text-base font-semibold font-['Inter'] leading-normal">Asterid Group website</div>
+                    <Link href={aboutFirst?.link?.href} className="text-[#344054] text-base font-semibold font-['Inter'] leading-normal">
+                      {aboutFirst?.link?.label}
+                    </Link>
                   </div>
                   <div className="w-5 h-5 relative  overflow-hidden">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
