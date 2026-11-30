@@ -202,7 +202,7 @@ const LiveCourseCard = ({ courses, filterValue }: { courses: any, filterValue: a
                                     <AddToCart course={course} quantity={1} />
                                 </div>
                             </div>
-                        )) : <div>No Record</div>
+                        )) : <div>Coming Soon…Stay Tuned</div>
                     }
                 </section >
                 <PaginationComponent

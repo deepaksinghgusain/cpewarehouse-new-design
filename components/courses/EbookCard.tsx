@@ -160,7 +160,7 @@ const EbookCard = ({ courses, filterValue }: { courses: any, filterValue: any })
                                     </div>
                                 </div>
                             </div>
-                        )) : <div>No Record</div>
+                        )) : <div>Coming Soon…Stay Tuned</div>
                     }
                 </section>
                 <PaginationComponent
