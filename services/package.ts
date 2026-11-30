@@ -100,6 +100,7 @@ function getPackageDetailGql(slug: string) {
         discountedPrice
         outline
         createdAt
+        couse_outline_header
         image {
           data {
             attributes {

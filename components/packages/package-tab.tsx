@@ -39,6 +39,24 @@ const PackageTabs = ({
       </TabsList>
       <TabsContent value="outline">
         <div className="mt-6 flex w-full flex-col gap-6 border-b border-[#e4e7ec] px-3 sm:px-6 lg:mt-8 lg:flex-row lg:flex-wrap lg:gap-8 lg:px-8">
+
+          {
+            packageData?.couse_outline_header && (
+              <div className="mt-6 flex w-full flex-col items-center gap-5 overflow-hidden sm:gap-10">
+                <div className="w-full px-0 sm:px-8">
+                  <div className="w-full flex-col justify-start items-start gap-8 inline-flex">
+                    <div className="self-stretch flex-col justify-start items-start gap-5 flex">
+                      <div className="self-stretch flex-col justify-start items-center gap-2 flex">
+                        <div className="self-stretch text-[#475467] font-normal font-['Inter'] leading-[30px]"
+                          dangerouslySetInnerHTML={{ __html: packageData?.couse_outline_header || "" }} ></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          }
+
           {packageData?.packege_outlines &&
             packageData?.packege_outlines.length > 0 &&
             packageData?.packege_outlines.map((outline: any, index: number) => (
