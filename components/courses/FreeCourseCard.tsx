@@ -197,7 +197,7 @@ const FreeCourseCard = ({ courses, filterValue }: { courses: any, filterValue: a
                                     <AddToCart course={course} quantity={1} />
                                 </div>
                             </div>
-                        )) : <div>Coming Soon…Stay Tuned</div>
+                        )) : <div>Coming Soon…Stay Tuned!</div>
                     }
 
                 </section >

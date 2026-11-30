@@ -188,7 +188,7 @@ const SelfStudyCard = ({ courses, filterValue }: { courses: any, filterValue: an
                                     </div>
                                 </div>
                             </div>
-                        )) : <div>Coming Soon…Stay Tuned</div>
+                        )) : <div>Coming Soon…Stay Tuned!</div>
                     }
 
                 </section >
