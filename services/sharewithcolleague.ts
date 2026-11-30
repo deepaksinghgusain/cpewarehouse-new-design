@@ -24,7 +24,7 @@ export async function sharewithcolleagueSend(data: any, courseSlug: string) {
           <td> 
             <p>Hello ${data.colleague_first_name} ${data.colleague_last_name},</p> 
             <p>Check out this course from CPE Warehouse.</p> 
-            <p><a href="${courseSlug}"></a></p> 
+            <p><a href="https://cpewarehouse.com/course/${courseSlug}">${data.courseTitle}</a></p>
             <p>if you are interested.</p> 
             <p>Thanks,</p> <p>${data.sender_first_name} ${data.sender_last_name}</p> 
             <p>${data.firm_name}</p> 
