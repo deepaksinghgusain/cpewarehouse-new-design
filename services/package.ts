@@ -166,6 +166,7 @@ function getPackageDetailGql(slug: string) {
               title
               slug
               credit
+              creditsInfo
               shortDesc
               startDate
               endDate
