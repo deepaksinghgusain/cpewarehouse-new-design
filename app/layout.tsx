@@ -10,8 +10,12 @@ import { Inter } from 'next/font/google';
 import { getCommonData } from "@/services/common";
 import DisableDevTools from "@/components/shared/DisableDevTools";
 import FocusFirstInvalidField from "@/components/shared/FocusFirstInvalidField";
+import GoogleAnalyticsPageView from "@/components/shared/GoogleAnalyticsPageView";
 
 const inter = Inter({ subsets: ['latin'] });
+const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
+
+console.log("googleAnalyticsId", googleAnalyticsId);
 
 export async function generateMetadata(): Promise<Metadata> {
   const response: any = await getCommonData()
@@ -66,6 +70,25 @@ export default function RootLayout({
             })();
           `}
         </Script>
+
+        {googleAnalyticsId && (
+          <>
+            <Script id="google-analytics-init" strategy="beforeInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                window.gtag = gtag;
+                gtag('js', new Date());
+                gtag('config', ${JSON.stringify(googleAnalyticsId)}, { send_page_view: false });
+              `}
+            </Script>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAnalyticsId)}`}
+              strategy="afterInteractive"
+            />
+            <GoogleAnalyticsPageView />
+          </>
+        )}
 
         <ToastContainer
           position="top-center"

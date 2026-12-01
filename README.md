@@ -18,6 +18,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Google Analytics
+
+Set `NEXT_PUBLIC_GA_ID` to your Google Analytics 4 measurement ID (for example, `G-XXXXXXXXXX`) in your local `.env` file and deployment environment. Analytics is disabled when the variable is unset. Page views are sent on initial load and client-side route changes.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
