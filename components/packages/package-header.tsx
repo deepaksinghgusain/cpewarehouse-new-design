@@ -10,6 +10,8 @@ import { Minus, Plus } from 'lucide-react';
 const PackageHeader = ({ packageData, selectedCourse }: any) => {
     const [seats, setSeats] = useState(1);
 
+    console.log("packageData", packageData);
+
     return (
         <div className="grid min-h-[500px] w-full grid-cols-1 items-center gap-8 px-4 py-8 sm:px-8 lg:grid-cols-7 lg:gap-2 lg:px-0 lg:pb-8"
             style={{
@@ -47,7 +49,7 @@ const PackageHeader = ({ packageData, selectedCourse }: any) => {
                                 {/* Price */}
                                 <div className="bg-emerald-600 px-4 py-0 text-white flex items-center gap-4">
                                     <span className="font-bold">
-                                        ${(packageData?.price - (packageData?.discount ?? 0)) * seats}
+                                        ${((packageData?.discountedPrice ?? packageData?.price) ?? 0) * seats}
                                     </span>
 
                                     <span className="text-white/70 line-through">
