@@ -9,8 +9,6 @@ import AddToCart from './add-to-cart';
 
 const CourseCard = ({ course }: { course: any }) => {
 
-    console.log('course', course)
-
     return (
         <div className="w-full">
             <div className="course-container relative flex h-full w-full flex-col overflow-hidden rounded-[10px] border border-sky-300/80 shadow shadow-sky-500/30">
@@ -18,7 +16,7 @@ const CourseCard = ({ course }: { course: any }) => {
                     <div className="flex h-6 w-full items-center justify-center bg-[#8078d4]">
                         <div className="flex h-14 w-full items-start justify-start border-t border-white/30 bg-white/30 p-4 backdrop-blur-xl">
                             <div className="mt-2 text-[14px] text-base font-bold leading-normal text-white">
-                                Credits: {course.attributes?.credit} | {course.attributes?.sub_title}
+                                Credits: {course.attributes?.creditsInfo}
                             </div>
                         </div>
                     </div>

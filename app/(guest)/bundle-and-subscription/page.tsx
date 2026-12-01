@@ -17,8 +17,6 @@ const page = async () => {
         otherCourseBanner = res?.data[0]?.attributes?.blocks.filter((res: { __component: string; }) => res.__component === 'blocks.other-course-banner')[0];
     }
 
-    console.log("heroImageSection", heroImageSection);
-    
     const result = await getAllPackages();
     
     let packagedealData: any;

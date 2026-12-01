@@ -22,7 +22,6 @@ import { updateCartRequest } from "@/store/actions/cart-actions"
 import { imageUrl as imageUrlConstant } from "@/lib/constants"
 
 const getCartItemPrice = (item: any) => {
-    console.log("item", item)
     const attributes = item.course?.data?.attributes ?? item.course?.attributes ?? item.course ?? {}
 
     const discount = attributes.discount ?? item.discount

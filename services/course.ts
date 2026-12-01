@@ -318,6 +318,7 @@ export function getCourses(IDarray: any) {
             price
             shortDesc
             isActive
+            creditsInfo
             image {
               data {
                 attributes {
@@ -385,6 +386,7 @@ function getCoursesGql(fortaxLaw: boolean, isActive: boolean) {
          startDate
           endDate
           timezone
+          creditsInfo
           price
           image {
             data  
@@ -596,6 +598,7 @@ function getCoursesWithTitleGql(
                   price
                   shortDesc
                   isActive
+                  creditsInfo
                   image {
                     data  
                     { 
@@ -691,6 +694,7 @@ function getCoursesDetail(slug: string) {
           discount
           videoUrl
           webinarId
+          creditsInfo
 
           course_outline_header {
             title

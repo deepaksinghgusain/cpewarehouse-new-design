@@ -21,7 +21,6 @@ const initialState: CartState = {
 };
 
 const getCartItemPrice = (item: any) => {
-	console.log("item", item)
 	const attributes = item.course?.data?.attributes ?? item.course?.attributes ?? item.course ?? {};
 	const price = Number(attributes.price ?? item.course?.price ?? item.price ?? 0);
 	const discount = Number(attributes.discount ?? item.discount ?? 0);
@@ -41,9 +40,7 @@ const cartSlice = createSlice({
 		},
 		setCart(state, action: PayloadAction<any>) {
 
-
 			const payload = action.payload;
-			console.log("setCart payload", payload);
 
 			// normalize payloads from different API shapes
 			let items: any[] = [];

@@ -134,8 +134,6 @@ const AddToCart = ({ course, quantity, type, absolute = true, className }: { cou
 
       const totalprice = realPrice * quantity;
 
-      console.log(realPrice, "realPrice", selectedCourse.attributes, "discount", selectedCourse.attributes.discountedPrice, "discountedPrice", selectedCourse.attributes.price, "price", totalprice, "totalprice");
-
       const payload = {
         courseId: type === "package" ? 0 : Number(courseid),
         qty: quantity,
@@ -148,8 +146,7 @@ const AddToCart = ({ course, quantity, type, absolute = true, className }: { cou
 
       dispatch(addToCartRequest(payload))
     } else {
-      console.log("realPrice", realPrice, "discount", selectedCourse.attributes.discount, "discountedPrice", selectedCourse.attributes.discountedPrice);
-
+     
       const payload = {
         courseId: type === "package" ? 0 : Number(courseid),
         qty: quantity,
@@ -157,8 +154,6 @@ const AddToCart = ({ course, quantity, type, absolute = true, className }: { cou
         total: realPrice * quantity,
         packageId: Number(type === "package" ? selectedCourse.id : 0),
       }
-
-      console.log("payload", payload);
 
       toast.error(`Please Login first`)
 

@@ -54,8 +54,6 @@ export default async function page() {
 
   }
 
-  console.log("facultySection", facultySection)
-
   const frontPageBannerImageUrl = frontPageBanner?.image?.data?.attributes?.url;
 
   return (

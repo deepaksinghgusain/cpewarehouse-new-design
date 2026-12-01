@@ -155,9 +155,12 @@ export const Header = () => {
                             </nav >
                         </header >
 
-                        <div aria-hidden="true" className="hidden h-[84px] lg:block" />
 
-                        <section className="hidden border-b border-gray-200 bg-white lg:block">
+                    </div>
+
+                    <div aria-hidden="true" className="hidden h-[84px] lg:block" />
+
+                        <section className="hidden w-full border-b border-gray-200 bg-white lg:block">
                             <div className="container mx-auto">
                                 <div className="flex min-h-[50px] items-center justify-center px-4 sm:px-8">
                                     <div className="flex items-center justify-center gap-4">
@@ -187,8 +190,6 @@ export const Header = () => {
                                 </div>
                             </div>
                         </section>
-
-                    </div>
                 </div>
             )
         }

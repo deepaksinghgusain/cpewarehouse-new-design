@@ -13,9 +13,6 @@ const IntructorListingPage = async () => {
         facultySection = response?.data[0]?.attributes?.blocks.filter((res: { __component: string; }) => res.__component === 'blocks.faculty-page-section')[0];
     }
 
-    console.log(facultySection, "response");
-
-
     return (
         <>
             <section className="container mx-auto mt-8 flex justify-center px-4 sm:mt-10 sm:px-6">

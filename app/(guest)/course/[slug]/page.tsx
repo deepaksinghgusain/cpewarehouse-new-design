@@ -68,7 +68,8 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
                             'slug': element?.attributes?.slug,
                             'price': element?.attributes?.price,
                             'instructors': element?.attributes?.instructors,
-                            'category': element?.attributes.category
+                            'category': element?.attributes.category,
+                            'creditsInfo': element?.attributes?.creditsInfo,
                         }
                     })
                 })

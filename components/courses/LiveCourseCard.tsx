@@ -10,8 +10,6 @@ import { isFacultyFilter, matchesFacultyFilter } from './courseFilters';
 
 const LiveCourseCard = ({ courses, filterValue }: { courses: any, filterValue: any }) => {
 
-    console.log('courses', courses)
-
     const [filterCourse, setFilterCourse] = useState<any>([]);
 
     const itemsPerPage = 9;
@@ -40,8 +38,6 @@ const LiveCourseCard = ({ courses, filterValue }: { courses: any, filterValue: a
 
         function matches(course: any, filters: any) {
             if (!filters || Object.keys(filters).length === 0) return true;
-
-            console.log(course)
 
             return Object.entries(filters).every(([key, value]) => {
                 if (value === null || value === undefined || value === '') return true;

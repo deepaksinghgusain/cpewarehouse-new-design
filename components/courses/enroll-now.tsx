@@ -180,8 +180,6 @@ const EnrollNowCart = ({
         packageId: Number(isPackage ? courseid : 0),
       };
 
-      console.log(payload, "payload");
-
       toast.success(`Item ${normalized.title} is add to cart successfully`);
       dispatch(addToCartRequest(payload));
 

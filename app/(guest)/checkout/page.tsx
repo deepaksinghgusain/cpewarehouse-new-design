@@ -63,7 +63,6 @@ const CheckoutPage = () => {
         return '';
     }
 
-    console.log('cart', cart)
     const items = cart?.items || [];
     const enrollments = items.reduce((acc: number, it: any) => acc + (it.qty || it.quantity || 1), 0);
     const subtotal = items.reduce(
@@ -700,8 +699,6 @@ const CheckoutPage = () => {
                 orderData.data.stripeOrderId = uniqueStripeId;
 
                 let od: any = await addOrderApi(orderData);
-
-                console.log('FREE EVENT ORDER RESPONSE', od);
 
                 if (
                     od &&
