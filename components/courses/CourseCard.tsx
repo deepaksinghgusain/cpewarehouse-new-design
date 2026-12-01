@@ -8,39 +8,39 @@ import React, { useEffect, useState } from 'react'
 import AddToCart from './add-to-cart';
 
 const CourseCard = ({ course }: { course: any }) => {
+    const instructors = course.attributes?.instructors?.data ?? [];
+    const instructorNames = instructors
+        .map((instructor: any) => `${instructor?.attributes?.firstName ?? ''} ${instructor?.attributes?.lastName ?? ''}`.trim())
+        .filter((name: string) => name.length > 0);
 
     return (
         <div className="w-full">
             <div className="course-container relative flex h-full w-full flex-col overflow-hidden rounded-[10px] border border-sky-300/80 shadow shadow-sky-500/30">
-                <div className="relative min-h-[128px] overflow-hidden rounded-t-[10px] bg-gradient-to-t from-cyan-300 to-indigo-600">
-                    <div className="flex h-6 w-full items-center justify-center bg-[#8078d4]">
-                        <div className="flex h-14 w-full items-start justify-start border-t border-white/30 bg-white/30 p-4 backdrop-blur-xl">
-                            <div className="mt-2 text-[14px] text-base font-bold leading-normal text-white">
-                                Credits: {course.attributes?.creditsInfo}
-                            </div>
+                <div className="relative flex min-h-[164px] flex-none flex-col overflow-hidden rounded-t-[10px] bg-gradient-to-t from-cyan-300 to-indigo-600">
+                    <div className="flex min-h-12 shrink-0 items-center border-t border-white/30 bg-white/30 px-4 py-2 backdrop-blur-xl">
+                        <div className="text-sm font-bold leading-5 text-white">
+                            Credits: {course.attributes?.creditsInfo}
                         </div>
                     </div>
 
-                    <div className="ml-4 mt-4 pb-2">
-                        <div className="flex">
-                            {course.attributes?.instructors?.data?.length > 0 && course.attributes.instructors.data.map((instructor: any, index: number) => (
+                    <div className="ml-4 mt-3 pb-3">
+                        <div className="flex flex-wrap gap-2">
+                            {instructors.map((instructor: any, index: number) => (
                                 <img
                                     key={index}
-                                    className="mr-2 h-12 w-12 rounded-full border border-white/50 object-cover"
+                                    className="h-12 w-12 shrink-0 rounded-full border border-white/50 object-cover"
                                     src={imageUrl + instructor?.attributes?.image?.data?.attributes?.url}
                                     alt={instructor?.attributes?.firstName || 'Instructor'}
                                 />
                             ))}
                         </div>
 
-                        <div className="mt-2 max-w-full pr-2">
-                            <div className="text-sm font-semibold leading-tight text-white">
-                                {course.attributes?.instructors?.data?.length > 0 &&
-                                    course.attributes.instructors.data
-                                        .map((instructor: any) => `${instructor?.attributes?.firstName ?? ''} ${instructor?.attributes?.lastName ?? ''}`.trim())
-                                        .filter(Boolean)
-                                        .join(' | ')}
-                            </div>
+                        <div className="mt-2 flex min-w-0 max-w-full flex-wrap gap-x-1 pr-3 text-sm font-semibold leading-5 text-white">
+                            {instructorNames.map((name: string, index: number) => (
+                                <span key={index} className="break-words">
+                                    {name}{index < instructorNames.length - 1 ? <br /> : ''}
+                                </span>
+                            ))}
                         </div>
                     </div>
                 </div>
