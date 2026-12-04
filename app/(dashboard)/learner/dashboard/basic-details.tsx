@@ -236,7 +236,6 @@ function RegisteredEventCard({ event, onLaunch }: any) {
 
             if (filterCourses?.length > 0) {
                 const selectedCourse = filterCourses[0];
-                const viewedTime = Number(selectedCourse?.attributes?.lastVideoView || 0);
                 const courseDetails = selectedCourse?.attributes?.course?.data?.attributes || null;
 
                 setCourseCompletedOn(selectedCourse?.attributes?.completedOn || null);
@@ -501,18 +500,30 @@ const BasicDetails = () => {
     const [subscriptionExpiredDate, setSubscriptionExpiredDate] = useState("");
     const [isSubscriptionRenewalDue, setIsSubscriptionRenewalDue] = useState(false);
 
-    const getEventYear = (date?: string) => {
-        const eventDate = toUserTZ(date);
-        return eventDate?.isValid() ? eventDate.year() : null;
+    // Use UTC so the purchase year is not changed by the browser's timezone.
+    const getPurchaseYear = (date?: string | null) => {
+        if (!date) return null;
+
+        const purchaseDate = moment.utc(date);
+        return purchaseDate.isValid() ? purchaseDate.year() : null;
     };
 
-    const registeredEventsForSelectedYear = regEvent.filter((event: any) =>
-        getEventYear(event.startDate) === selectedYear
-    );
+    // Filter by purchase year, then sort by course start date (newest first).
+    const registeredEventsForSelectedYear = regEvent
+        .filter((event: any) => getPurchaseYear(event.purchasedOn) === selectedYear)
+        .sort((a: any, b: any) => {
+            const dateA = a.startDate ? new Date(a.startDate).getTime() : 0;
+            const dateB = b.startDate ? new Date(b.startDate).getTime() : 0;
+            return dateB - dateA;
+        });
 
-    const pastEventsForSelectedYear = pastEvents.filter((event: any) =>
-        getEventYear(event.startDate) === selectedYear
-    );
+    const pastEventsForSelectedYear = pastEvents
+        .filter((event: any) => getPurchaseYear(event.purchasedOn) === selectedYear)
+        .sort((a: any, b: any) => {
+            const dateA = a.startDate ? new Date(a.startDate).getTime() : 0;
+            const dateB = b.startDate ? new Date(b.startDate).getTime() : 0;
+            return dateB - dateA;
+        });
 
     const gotowebinar = (webinarId?: string, joinUrl?: string) => {
         const webinarLink = joinUrl || (webinarId ? `https://global.gotowebinar.com/join/${webinarId}` : "");
@@ -630,13 +641,16 @@ const BasicDetails = () => {
             const course = element?.attributes?.course?.data?.attributes;
             const usercourse = element.attributes;
 
+            console.log("Course Data:", element);
+
             if (element?.attributes?.course?.data != null) {
                 subscribedCourseIds.push(parseInt(element?.attributes?.course?.data?.id));
             }
 
             if (course !== undefined) {
-                const eventYear = getEventYear(course?.startDate);
-                if (eventYear !== null) eventYears.add(eventYear);
+                // Dashboard event year is based on when the user purchased the course.
+                const purchaseYear = getPurchaseYear(usercourse?.purchasedOn);
+                if (purchaseYear !== null) eventYears.add(purchaseYear);
 
                 coursesPurchased.push({
                     'course': course,
@@ -673,6 +687,7 @@ const BasicDetails = () => {
                 }
             }
         });
+
 
         const response = await getUpcomingCourse(subscribedCourseIds);
         let upcomingEvents = response.data;
@@ -1128,5 +1143,7 @@ const BasicDetails = () => {
 
     )
 }
+
+
 
 export default BasicDetails
