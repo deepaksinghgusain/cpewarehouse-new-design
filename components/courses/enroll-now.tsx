@@ -131,77 +131,101 @@ const EnrollNowCart = ({
     };
   };
 
-  async function enrollNow2(selectedCourse: any) {
-    const normalized = normalizeCourse(selectedCourse);
-
-    const courseid = normalized.id;
-    const category = normalized.categoryTitle;
-    const isPackage = type === "package";
-
-    if (category === "Live" && normalized.endDate) {
-      const endDate = new Date(normalized.endDate);
-      if (endDate < new Date()) {
-        toast.error("Course expired");
-        return;
-      }
-    }
-
-    const price =
-      normalized.discount != null && normalized.discount !== 0
-        ? Math.max(normalized.discount, 0)
-        : normalized.discountedPrice != null && normalized.discountedPrice !== 0
-          ? normalized.discountedPrice
-          : normalized.price;
-
-
-    if (localStorage.getItem("token")) {
-      const email = localStorage.getItem("email") || "";
-      let alreadyPurchased = false;
-
-      if (!isPackage && courseid > 0) {
-        const res = await checkAlreadyCoursePurchased(courseid, email);
-        const dts = res?.userCourses?.data || [];
-        alreadyPurchased =
-          dts.length > 0 && dts[0].attributes?.course?.data?.id == courseid;
-        setIsPurchased(alreadyPurchased);
-      }
-
-      if (alreadyPurchased) {
-        toast.error("You have already purchased our course");
-        return;
-      }
-
-      const totalprice = price * quantity;
-      const payload = {
-        courseId: isPackage ? 0 : Number(courseid),
-        qty: quantity,
-        course: normalized.attributes,
-        total: totalprice,
-        packageId: Number(isPackage ? courseid : 0),
-      };
-
-      toast.success(`Item ${normalized.title} is add to cart successfully`);
-      dispatch(addToCartRequest(payload));
-
-      setTimeout(() => {
-        router.push("/checkout");
-      }, 5000);
-    } else {
-      const totalprice = price * quantity;
-      const payload = {
-        courseId: isPackage ? 0 : Number(courseid),
-        qty: quantity,
-        course: normalized.attributes,
-        total: totalprice,
-        packageId: Number(isPackage ? courseid : 0),
-      };
-
-      toast.error(`Please Login first`);
-      localStorage.setItem("cartData", JSON.stringify(payload));
-      router.push(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
-
-    }
-  }
+ async function enrollNow2(selectedCourse: any) {
+     const isPackage = type === "package";
+     const attributes = selectedCourse?.attributes ?? selectedCourse;
+ 
+     const coursesConnection = attributes?.courses;
+     const packageCourses = Array.isArray(coursesConnection)
+       ? coursesConnection
+       : Array.isArray(coursesConnection?.data)
+         ? coursesConnection.data
+         : null;
+ 
+     if (isPackage && packageCourses !== null && packageCourses.length === 0) {
+       toast.error("This package has no courses");
+       return;
+     }
+ 
+     const isExpiredLiveCourse = (item: any) => {
+       const itemAttributes = item?.attributes ?? item;
+       const category =
+         itemAttributes?.category?.data?.attributes?.title?.toLowerCase();
+       const endDate = new Date(itemAttributes?.endDate).getTime();
+ 
+       return category === "live" && Number.isFinite(endDate) && endDate < Date.now();
+     };
+ 
+     const hasExpiredCourse = isPackage
+       ? (packageCourses ?? []).some(isExpiredLiveCourse)
+       : isExpiredLiveCourse(selectedCourse);
+ 
+     if (hasExpiredCourse) {
+       toast.error("Course expired");
+       return;
+     }
+ 
+     const courseId = Number(selectedCourse?.id ?? attributes?.id ?? 0);
+ 
+     const includedCoursesPrice = (packageCourses ?? []).reduce((total: number, item: any) => {
+       const itemAttributes = item?.attributes ?? item;
+       const discount = Number(itemAttributes?.discount ?? 0);
+       const coursePrice = discount > 0
+         ? discount
+         : Number(itemAttributes?.price ?? 0);
+ 
+       return total + coursePrice;
+     }, 0);
+ 
+     // Use the package's own price when provided; otherwise use its included courses' total.
+     const realPrice = isPackage
+       ? attributes?.price != null
+         ? Number(attributes.price)
+         : includedCoursesPrice
+       : Number(
+         attributes?.discount ||
+         attributes?.discountedPrice ||
+         attributes?.price ||
+         0
+       );
+ 
+     const cartCourse = isPackage
+       ? { ...attributes, newprice: realPrice }
+       : attributes;
+ 
+     const token = localStorage.getItem("token");
+ 
+     if (token && !isPackage) {
+       const email = localStorage.getItem("email") || "";
+       const res = await checkAlreadyCoursePurchased(courseId, email);
+       const purchasedCourses = res?.userCourses?.data || [];
+       const alreadyPurchased =
+         purchasedCourses.length > 0 &&
+         Number(purchasedCourses[0]?.attributes?.course?.data?.id) === courseId;
+ 
+       if (alreadyPurchased) {
+         toast.error("You have already purchased our course");
+         return;
+       }
+     }
+ 
+     const payload = {
+       courseId: isPackage ? 0 : courseId,
+       qty: quantity,
+       course: cartCourse,
+       total: realPrice * quantity,
+       packageId: isPackage ? Number(selectedCourse?.id ?? attributes?.id ?? 0) : 0,
+     };
+ 
+     if (token) {
+       dispatch(addToCartRequest(payload));
+       toast.success(`Item ${attributes?.title ?? "Package"} is added to cart`);
+     } else {
+       localStorage.setItem("cartData", JSON.stringify(payload));
+       toast.error("Please login first");
+       router.push(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+     }
+   }
 
   return (
     <div className={className ? "item-center" : "self-stretch pt-3 flex-col justify-start items-start flex w-[90%]"}>
