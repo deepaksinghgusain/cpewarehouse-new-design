@@ -1,4 +1,5 @@
 import jsPDF from "jspdf";
+import moment from "moment";
 
 interface CertificateCourse {
   title?: string;
@@ -67,11 +68,7 @@ export async function downloadCertificatePdf(
   const title = course.title || "course";
   const date = completedOn ? new Date(completedOn) : null;
   const formattedDate = date && !Number.isNaN(date.getTime())
-    ? date.toLocaleDateString("en-US", {
-        month: "long",
-        day: "2-digit",
-        year: "numeric",
-      })
+    ? moment.utc(date).format("MMMM DD, YYYY")
     : "";
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "";
   const templateUrl = `${baseUrl}${templatePath}`;
