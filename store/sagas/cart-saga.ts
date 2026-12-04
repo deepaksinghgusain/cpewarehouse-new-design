@@ -9,7 +9,7 @@ const getCartItemPrice = (item: any) => {
   const discount = Number(attributes.discount ?? item.discount ?? 0);
   const discountedPrice = Number(attributes.discountedPrice ?? item.discountedPrice ?? 0);
 
-  if (discount !== 0) return Math.max(price - discount, 0);
+  if (discount !== 0) return Math.max(discount, 0);
   if (discountedPrice !== 0) return discountedPrice;
   return price;
 };
