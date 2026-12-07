@@ -1,43 +1,56 @@
+
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
+    const frontendUrl = process.env.NEXT_PUBLIC_URL;
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+    const redirect = (path: string) =>  NextResponse.redirect(new URL(path, frontendUrl));
+
+    // Strapi sends access_token, not just id_token
     const accessToken = request.nextUrl.searchParams.get('access_token');
 
     if (!accessToken) {
-        return NextResponse.redirect(new URL('/login?error=google_auth_failed', request.url));
+        console.error('Google callback: access_token missing');
+        return redirect('/login?error=google_auth_failed');
     }
 
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
     if (!apiBaseUrl) {
-        return NextResponse.redirect(new URL('/login?error=google_auth_unavailable', request.url));
+        return redirect('/login?error=google_auth_unavailable');
     }
 
     try {
-        const callbackUrl = new URL('/api/auth/google/callback', apiBaseUrl);
-        callbackUrl.searchParams.set('access_token', accessToken);
+        const strapiCallback = new URL(
+            '/api/auth/google/callback',
+            apiBaseUrl
+        );
 
-        const response = await fetch(callbackUrl, { cache: 'no-store' });
-        if (!response.ok) {
-            return NextResponse.redirect(new URL('/login?error=google_auth_failed', request.url));
+        strapiCallback.searchParams.set('access_token', accessToken);
+
+        const response = await fetch(strapiCallback.toString(), {
+            method: 'GET',
+            cache: 'no-store',
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result?.jwt) {
+            console.error('Strapi callback failed:', response.status, result);
+            return redirect('/login?error=google_auth_failed');
         }
 
-        const result: unknown = await response.json();
-        if (
-            typeof result !== 'object' ||
-            result === null ||
-            !('jwt' in result) ||
-            typeof result.jwt !== 'string' ||
-            result.jwt.length === 0
-        ) {
-            return NextResponse.redirect(new URL('/login?error=google_auth_failed', request.url));
-        }
+        const callbackUrl = new URL(
+            '/auth/google/callback',
+            frontendUrl
+        );
 
-        const clientCallbackUrl = new URL('/auth/google/callback', request.url);
-        clientCallbackUrl.searchParams.set('status', 'success');
-        clientCallbackUrl.searchParams.set('jwt', result.jwt);
+        callbackUrl.searchParams.set('status', 'success');
+        callbackUrl.searchParams.set('jwt', result.jwt);
 
-        return NextResponse.redirect(clientCallbackUrl);
-    } catch {
-        return NextResponse.redirect(new URL('/login?error=google_auth_failed', request.url));
+        return NextResponse.redirect(callbackUrl);
+
+    } catch (error) {
+        console.error('Google authentication error:', error);
+        return redirect('/login?error=google_auth_failed');
     }
 }
