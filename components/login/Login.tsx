@@ -127,9 +127,9 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
         })
     }
 
-    const handleGoogleSignIn = () => {
+    const handleGoogleSignIn = (destination: string | null) => {
         try {
-            const callback = callbackUrl ? decodeURIComponent(callbackUrl) : (typeof window !== 'undefined' ? window.location.origin + '/learner/dashboard' : '/learner/dashboard')
+            const callback = destination || (typeof window !== 'undefined' ? window.location.origin + '/learner/dashboard' : '/learner/dashboard')
             const providerUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/connect/google?callbackUrl=${encodeURIComponent(callback)}`
             // redirect to Strapi provider endpoint to initiate OAuth
             window.location.href = providerUrl
@@ -256,7 +256,7 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
                                 <div className="self-stretch h-11 flex-col justify-center items-center gap-3 flex mb-4">
                                     <button
                                         type="button"
-                                        onClick={handleGoogleSignIn}
+                                        onClick={() => handleGoogleSignIn(callbackUrl)}
                                         className="w-full flex items-center justify-center cursor-pointer px-4 py-2.5 bg-white rounded-lg  shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border border-[#d0d5dd] gap-3 overflow-hidden">
                                         <div className="w-6 h-6 relative  overflow-hidden">
                                             <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
