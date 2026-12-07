@@ -253,7 +253,7 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
                                     </form>
                                 </Form>
 
-                                {/* <div className="self-stretch h-11 flex-col justify-center items-center gap-3 flex mb-4">
+                                <div className="self-stretch h-11 flex-col justify-center items-center gap-3 flex mb-4">
                                     <button
                                         type="button"
                                         onClick={handleGoogleSignIn}
@@ -283,7 +283,7 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
                                         </div>
                                         <div className="text-[#344054] text-base font-semibold font-['Inter'] leading-normal">Sign in with Google</div>
                                     </button>
-                                </div> */}
+                                </div>
 
                                 <div className="self-stretch justify-center items-baseline gap-1 inline-flex">
                                     <div className="text-[#475467] text-lg font-normal font-['Inter'] leading-7">New to CPE warehouse?</div>
