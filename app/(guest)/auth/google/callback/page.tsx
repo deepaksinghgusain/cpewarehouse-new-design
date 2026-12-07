@@ -54,7 +54,8 @@ const GoogleLoginForm = () => {
 
                 dispatch(userLoginRequest(user));
 
-                const callbackUrl = searchParams.get('callbackUrl');
+                const callbackUrl = localStorage.getItem('callbackUrl');
+                localStorage.removeItem('callbackUrl');
                 const destination = callbackUrl ? decodeURIComponent(callbackUrl) : '/learner/dashboard';
                 router.replace(destination);
             } catch (error) {

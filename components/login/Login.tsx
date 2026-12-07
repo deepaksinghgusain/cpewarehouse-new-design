@@ -129,6 +129,7 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
 
     const handleGoogleSignIn = (destination: string | null) => {
         try {
+            localStorage.setItem('callbackUrl', destination || '/learner/dashboard');
             const callback = destination || (typeof window !== 'undefined' ? window.location.origin + '/learner/dashboard' : '/learner/dashboard')
             const providerUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/connect/google?callbackUrl=${encodeURIComponent(callback)}`
             // redirect to Strapi provider endpoint to initiate OAuth
