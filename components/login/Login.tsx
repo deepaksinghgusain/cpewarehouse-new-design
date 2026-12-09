@@ -255,7 +255,7 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
                                 </Form>
 
                                 <div className="self-stretch h-11 flex-col justify-center items-center gap-3 flex mb-4">
-                                    <button
+                                    {/* <button
                                         type="button"
                                         onClick={() => handleGoogleSignIn(callbackUrl)}
                                         className="w-full flex items-center justify-center cursor-pointer px-4 py-2.5 bg-white rounded-lg  shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border border-[#d0d5dd] gap-3 overflow-hidden">
@@ -283,7 +283,7 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
                                             </svg>
                                         </div>
                                         <div className="text-[#344054] text-base font-semibold font-['Inter'] leading-normal">Sign in with Google</div>
-                                    </button>
+                                    </button> */}
                                 </div>
 
                                 <div className="self-stretch justify-center items-baseline gap-1 inline-flex">
