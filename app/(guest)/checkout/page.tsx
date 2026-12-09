@@ -71,7 +71,7 @@ const CheckoutPage = () => {
         0
     );
     const baseTotal = subtotal;
-    const [agreeTerms, setAgreeTerms] = React.useState(false);
+    const [agreeTerms, setAgreeTerms] = React.useState(true);
     const [couponValue, setCouponValue] = React.useState('');
     const [couponErrMsg, setCouponErrMsg] = React.useState('');
     const [couponRes, setCouponRes] = React.useState(false);
