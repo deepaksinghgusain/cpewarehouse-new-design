@@ -202,7 +202,7 @@ const AddToCart = ({ course, quantity, type, absolute = true, className }: { cou
       className={
         absolute
           ? baseClassName
-          : "group add-to-card w-[200px] inline-flex items-center cursor-pointer border border-blue-500 h-10 justify-center gap-2 rounded-lg bg-white text-blue-500 hover:bg-blue-500 hover:text-white transition duration-300 ease-in-out"
+          : className ?? "group add-to-card w-[200px] inline-flex items-center cursor-pointer border border-blue-500 h-10 justify-center gap-2 rounded-lg bg-white text-blue-500 hover:bg-blue-500 hover:text-white transition duration-300 ease-in-out"
       }
     >
       <div

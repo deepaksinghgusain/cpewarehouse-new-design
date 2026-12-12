@@ -26,7 +26,7 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
   };
 
   return (
-    <div className="mt-6 grid w-full grid-cols-1 gap-8 bg-white pb-8 sm:mt-10 lg:grid-cols-6 lg:gap-2">
+    <div className="mt-6 grid w-full grid-cols-1 gap-8 bg-white sm:mt-10 lg:grid-cols-6 lg:gap-2">
       <div className="flex w-full flex-col items-start gap-8 lg:col-span-4 lg:gap-12">
         <div className="flex-col justify-start items-start gap-6 flex">
           <div className="self-stretch  flex-col justify-start items-start gap-4 flex">
@@ -58,7 +58,7 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                 </div>
               </div>
             </div>
-            <div className="self-stretch text-2xl font-semibold leading-8 text-[#101828] sm:text-3xl sm:leading-[38px]">
+            <div className="self-stretch w-[90%] text-2xl font-semibold leading-8 text-[#101828] sm:text-3xl sm:leading-[38px]">
               {courseData?.title}
             </div>
             <div className="pl-1 pr-2.5 py-1 rounded-full justify-start items-center gap-3 inline-flex">
@@ -92,12 +92,12 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
         <div className="self-stretch h-[30px]"></div>
       </div>
       <div className="flex w-full items-start justify-start gap-4 lg:col-span-2">
-        <div className="flex min-h-[360px] w-full flex-col items-end overflow-hidden rounded-xl bg-white shadow-[0px_20px_24px_-4px_rgba(16,24,40,0.08)] sm:min-h-[412px]">
-          <div className="w-full flex justify-between p-2">
-            <div className="self-stretch px-4 pt-5 sm:px-6 sm:pt-8">
+        <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-[#eaecf0] bg-white shadow-[0_12px_28px_-12px_rgba(16,24,40,0.18)]">
+          <div className="w-full">
+            <div className="self-stretch px-5 pt-5 sm:px-6 sm:pt-6">
               {courseData?.category?.data?.attributes?.title !== "Recorded" &&
                 courseData?.category?.data?.attributes?.title !== "eBook" && (
-                  <div className="self-stretch h-7 flex-col justify-start items-start gap-1 flex">
+                  <div className="flex h-7 flex-col items-start justify-start gap-1">
                     <div className="self-stretch text-base font-semibold leading-7 text-[#101828] sm:text-lg">
                       Available Date(s)
                     </div>
@@ -105,25 +105,24 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                 )}
             </div>
           </div>
-          <div className="w-full flex content-between flex-col">
+          <div className="flex w-full flex-col">
             {courseData?.category?.data?.attributes?.title !== "Recorded" &&
               courseData?.category?.data?.attributes?.title !== "eBook" && (
-                <div className="self-stretch pt-2 flex-col justify-center items-end flex">
-                  <div className="self-stretch pb-6 flex-col justify-start items-start flex"></div>
-                  <div className="self-stretch px-4 pb-5 sm:px-6 sm:pb-6">
+                <div className="w-full pt-3">
+                  <div className="self-stretch px-5 pb-4 sm:px-6 sm:pb-5">
                     <div className="w-full self-stretch flex-col justify-start items-start gap-5">
-                      <div className="self-stretch flex-col justify-start items-start gap-4 flex">
-                        <div className="h-6 flex-col justify-start items-start gap-[11px] flex">
-                          <div className="justify-start items-center gap-3 inline-flex">
+                      <div className="flex w-full flex-col items-start justify-start gap-4">
+                        <div className="flex w-full min-w-0 flex-col items-start justify-start gap-[11px]">
+                          <div className="flex min-w-0 items-start gap-3">
                             <div className="justify-center items-center flex">
                               <div className="w-5 h-5 p-[3px] bg-[#155dee] rounded-md  shadow-[0px_0px_0px_2px_rgba(255,255,255,1.00)] justify-center items-center flex overflow-hidden">
                                 <div className="w-3.5 h-3.5 relative flex-col justify-start items-start flex overflow-hidden"></div>
                                 <input type="checkbox" name="" id="" />
                               </div>
                             </div>
-                            <div className="justify-start items-center gap-3 flex">
-                              <div className="flex-col justify-start items-start inline-flex">
-                                <div className="text-[#475467] text-base font-normal font-['Inter'] leading-normal w-full">
+                            <div className="flex min-w-0 items-start gap-3">
+                              <div className="inline-flex min-w-0 flex-col items-start justify-start">
+                                <div className="w-full break-words text-sm font-normal leading-6 text-[#475467] sm:text-base">
                                   {(() => {
                                     const s = toUserTZ(courseData?.startDate);
                                     const e = toUserTZ(courseData?.endDate);
@@ -147,20 +146,20 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                 </div>
               )}
 
-            <div className="self-stretch w-full bg-white rounded-xl pt-2 flex-col justify-start items-center flex overflow-hidden">
+            <div className="flex w-full flex-col items-center overflow-hidden bg-white pt-2">
               {courseData?.category?.data?.attributes?.title !== "Recorded" &&
                 courseData?.category?.data?.attributes?.title !== "eBook" && (
-                  <div className="self-stretch px-4 pt-3 sm:px-6">
-                    <div className="self-stretch flex-col justify-start items-start gap-3 flex">
+                  <div className="self-stretch px-5 pt-0 sm:px-6">
+                    <div className="flex w-full flex-col items-start justify-start gap-3">
                       <div className="flex w-full items-center justify-center gap-4 sm:gap-6">
                         <div
                           onClick={() => setSeats(seats - 1)}
-                          className="p-3 bg-white cursor-pointer rounded-lg  shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border border-[#d0d5dd] justify-center items-center gap-2 flex overflow-hidden"
+                          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#d0d5dd] bg-white shadow-sm transition-colors hover:bg-gray-50 sm:h-10 sm:w-10"
                         >
-                          <div className="w-5 h-5 relative  overflow-hidden">
+                          <div className="flex h-4 w-4 items-center justify-center">
                             <svg
-                              width="20"
-                              height="20"
+                              width="14"
+                              height="14"
                               viewBox="0 0 20 20"
                               fill="none"
                               xmlns="http://www.w3.org/2000/svg"
@@ -178,25 +177,21 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                             </svg>
                           </div>
                         </div>
-                        <div className="text-center text-[#101828] text-2xl font-bold font-['Inter'] leading-loose">
-                          <div className="text-center justify-start text-Colors-Text-text-primary-(900) text-2xl font-bold font-['Inter'] w-[20px] leading-loose">
-                            <input
-                              type="text"
-                              disabled
-                              className="form-control"
-                              value={seats}
-                              onChange={() => {}}
-                            />
-                          </div>
-                        </div>
+                        <input
+                          type="text"
+                          disabled
+                          className="form-control w-8 border-0 bg-transparent p-0 text-center text-2xl font-bold text-[#101828] disabled:opacity-100"
+                          value={seats}
+                          onChange={() => {}}
+                        />
                         <div
                           onClick={() => setSeats(seats + 1)}
-                          className="p-3 bg-white cursor-pointer rounded-lg shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border border-[#d0d5dd] justify-center items-center gap-2 flex overflow-hidden"
+                          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#d0d5dd] bg-white shadow-sm transition-colors hover:bg-gray-50 sm:h-10 sm:w-10"
                         >
-                          <div className="w-5 h-5 relative  overflow-hidden">
+                          <div className="flex h-4 w-4 items-center justify-center">
                             <svg
-                              width="20"
-                              height="20"
+                              width="14"
+                              height="14"
                               viewBox="0 0 20 20"
                               fill="none"
                               xmlns="http://www.w3.org/2000/svg"
@@ -219,32 +214,36 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                   </div>
                 )}
 
-              <div className="flex w-full flex-col items-stretch gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                <EnrollNowCart course={selectedCourse} quantity={seats} />
+              <div className="grid w-full grid-cols-1 items-stretch gap-3 px-5 pt-3 min-[480px]:grid-cols-2 sm:px-6">
+                <EnrollNowCart
+                  course={selectedCourse}
+                  quantity={seats}
+                  className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg border-2 border-[#2970fe] bg-[#2970fe] px-3 text-center transition-colors hover:bg-[#1d4ed8]"
+                />
                 <AddToCart
                   course={selectedCourse}
                   quantity={seats}
                   absolute={false}
+                  className="group add-to-card inline-flex h-11 w-full min-w-0 items-center justify-center gap-2 rounded-lg border border-blue-500 bg-white px-3 text-blue-500 transition-colors hover:bg-blue-500 hover:text-white"
                 />
               </div>
 
-              <div className="w-full px-4 py-4 text-center sm:px-[22px]">
-                <div className="px-0.5 justify-start items-center flex">
-                  <div>
-                    <span className="mr-2 text-base font-normal leading-7 text-[#475467] sm:text-xl sm:leading-[30px]">
+              <div className="w-full px-5 py-3 text-center sm:px-6">
+                <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 px-0.5">
+                  <div className="flex flex-wrap items-center justify-center gap-x-1.5">
+                    <span className="text-base font-normal leading-7 text-[#475467]">
                       For Group Enrollments
                     </span>
-                    <span className="text-[#18212f] text-xl font-['Inter'] leading-[30px]"></span>
                     <Link
                       href="/contact-us"
                       target="_blank"
-                      className="text-base font-bold leading-7 text-[#db6803] sm:text-xl sm:leading-[30px]"
+                      className="text-base font-bold leading-7 text-[#db6803]"
                     >
                       Contact us
                     </Link>
 
                     <svg
-                      className="inline ml-2"
+                      className="ml-1 inline shrink-0"
                       width="24"
                       height="24"
                       viewBox="0 0 24 24"
@@ -264,21 +263,14 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                     </svg>
                   </div>
                 </div>
-                <div className="w-6 h-6 relative  overflow-hidden"></div>
               </div>
-              <div className="flex  justify-center items-center mb-4">
+              <div className="flex w-full items-center justify-center border-t border-[#f2f4f7] px-5 py-2">
                 <div className="mr-2 cursor-pointer">
                   <svg
                     fill="#000000"
-                    width="24"
-                    height="24"
-                    version="1.1"
-                    id="XMLID_274_"
-                    xmlns="http://www.w3.org/2000/svg"
-                    xmlnsXlink="http://www.w3.org/1999/xlink"
+                    className="h-5 w-5 shrink-0"
                     viewBox="0 0 24 24"
-                    enableBackground="new 0 0 24 24"
-                    xmlSpace="preserve"
+                    aria-hidden="true"
                   >
                     <g id="share">
                       <g>
@@ -289,7 +281,7 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                 </div>
                 <button
                   onClick={() => setShowShareModal(true)}
-                  className="cursor-pointer text-[#18212f] text-xl  font-['Inter'] leading-[30px] hover:text-[#db6803] transition duration-200"
+                  className="cursor-pointer text-base font-medium leading-7 text-[#18212f] transition-colors hover:text-[#db6803]"
                 >
                   Share with Colleague
                 </button>

@@ -92,7 +92,7 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
                     <AddToCardComponent courseData={{ ...courseData, id: courseId }} instructor={instructor} />
                 </section >
 
-                <section className="mt-10 sm:mt-20">
+                <section className="mt-10 sm:mt-0">
                     <div
                         className="mx-auto flex w-[calc(100%-1rem)] flex-col items-start gap-2 self-stretch border-b border-[#dee1e9] sm:w-[90%]">
                         <Tabs defaultValue="Course Outline" className="w-full bg-transparent border-b border-[#dee1e9]">
@@ -131,13 +131,13 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
                                         )
                                     }
 
-                                    <div className="mt-8 grid w-full grid-cols-1 gap-6 rounded-xl border-b border-[#e4e7ec] px-0 sm:px-8 lg:grid-cols-2">
+                                    <div className="mt-4 grid w-full grid-cols-1 gap-6 rounded-xl border-b border-[#e4e7ec] px-0 lg:grid-cols-2">
 
                                         {
                                             coursesDetail?.data[0]?.attributes?.outline && coursesDetail?.data[0]?.attributes?.outline.length > 0 && coursesDetail?.data[0]?.attributes?.outline.map((outline: any, index: number) => (
                                                 <div className="w-full min-w-0 overflow-hidden rounded-2xl" key={index}>
                                                     <div
-                                                        className="self-stretch h-[88px] px-8 pt-8 pb-6 border-b border-[#e4e7ec] flex-col justify-start items-start gap-8 flex">
+                                                        className="self-stretch pt-4 pb-6 border-b border-[#e4e7ec] flex-col justify-start items-start gap-8 flex">
                                                         <div className="self-stretch justify-start items-start gap-8 inline-flex">
                                                             <div className="grow shrink basis-0 flex-col justify-start items-start gap-1 inline-flex">
                                                                 <div className="justify-start items-center gap-2 inline-flex">
@@ -146,7 +146,7 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="w-full px-4 pb-8 pt-6 sm:px-8 sm:pt-8">
+                                                    <div className="w-full pb-8 pt-6 sm:pt-8">
                                                         <div className="self-stretch  justify-start items-start gap-8">
                                                             {
                                                                 outline.list.length > 0 && outline.list.map((item: any, index: number) => (
@@ -194,85 +194,90 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
                                 }
 
                                 <section>
-                                    <div className="mx-auto w-[calc(100%-2rem)] sm:w-[90%] mt-4">
-                                        <div className="flex flex-col items-start gap-8 lg:flex-row">
-                                            <div className="w-full py-5 lg:w-2/3">
-                                                <div className="self-stretch text-[#101828] text-lg font-semibold font-['Inter'] leading-7">
-                                                    {sponsorship?.title}</div>
-                                                <div className="w-full px-1">
-                                                    <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <div className="mx-auto w-[calc(100%-2rem)] sm:w-[100%] mt-4">
+                                        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 lg:gap-10 items-start">
 
-                                                        {
-                                                            sponsorship?.list.length > 0 && sponsorship?.list.map((list: any, index: number) => (
-                                                                <div className="min-w-0 px-1 pt-4 sm:px-4 sm:pt-6" key={index}>
-                                                                    <div className="flex items-start gap-3">
-                                                                        <div className="h-7 w-7 shrink-0 rounded-full">
-                                                                            <div className="w-7 h-7 relative flex-col justify-start items-start flex overflow-hidden">
-                                                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                                                    <g id="check-circle">
-                                                                                        <path id="Icon"
-                                                                                            d="M8.75065 14.0002L12.2507 17.5002L19.2507 10.5002M25.6673 14.0002C25.6673 20.4435 20.444 25.6668 14.0007 25.6668C7.55733 25.6668 2.33398 20.4435 2.33398 14.0002C2.33398 7.55684 7.55733 2.3335 14.0007 2.3335C20.444 2.3335 25.6673 7.55684 25.6673 14.0002Z"
-                                                                                            stroke="#7F56D9" strokeWidth="2.33333" strokeLinecap="round" strokeLinejoin="round" />
-                                                                                    </g>
-                                                                                </svg>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div className="grow shrink basis-0 flex-col justify-start items-start inline-flex">
-                                                                            <div className="self-stretch text-[#475467] text-lg font-normal font-['Inter'] leading-7">
-                                                                                {list?.value}</div>
-                                                                        </div>
+                                            {/* Left Content */}
+                                            <div className="w-full min-w-0 py-5">
+
+                                                <div className="text-[#101828] text-lg font-semibold leading-7">
+                                                    {sponsorship?.title}
+                                                </div>
+
+                                                {/* Sponsorship List */}
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4 w-full">
+
+                                                    {sponsorship?.list?.length > 0 &&
+                                                        sponsorship.list.map((list: any, index: number) => (
+                                                            <div className="min-w-0 pt-4 sm:pt-6" key={index}>
+                                                                <div className="flex items-start gap-3">
+
+                                                                    <div className="w-7 h-7 shrink-0">
+                                                                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                                                                            xmlns="http://www.w3.org/2000/svg">
+                                                                            <path
+                                                                                d="M8.75065 14.0002L12.2507 17.5002L19.2507 10.5002M25.6673 14.0002C25.6673 20.4435 20.444 25.6668 14.0007 25.6668C7.55733 25.6668 2.33398 20.4435 2.33398 14.0002C2.33398 7.55684 7.55733 2.3335 14.0007 2.3335C20.444 2.3335 25.6673 7.55684 25.6673 14.0002Z"
+                                                                                stroke="#7F56D9"
+                                                                                strokeWidth="2.33333"
+                                                                                strokeLinecap="round"
+                                                                                strokeLinejoin="round"
+                                                                            />
+                                                                        </svg>
                                                                     </div>
-                                                                </div>
-                                                            ))
-                                                        }
 
-                                                    </div>
-                                                </div>
-                                                <div className="w-full py-6">
-                                                    <div className="w-full">
-                                                        <div className="w-full text-base font-normal leading-7 text-[#475467] sm:text-lg">
-                                                            {sponsorship?.description}</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            {sponsorship?.features?.length > 0 &&
-                                                <div className="w-full px-0 lg:w-1/2 lg:px-8">
-                                                    <div className="self-stretch justify-center items-start gap-8 inline-flex">
-                                                        <div className="flex w-full flex-col items-start rounded-2xl border border-[#e4e7ec] bg-white shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)]">
-                                                            <div className="w-full px-5 py-6 sm:px-8 sm:py-8">
-                                                                <div className="flex w-full flex-col items-start gap-4">
-
-                                                                    {
-                                                                        sponsorship?.features?.map((list: any, index: number) => (
-                                                                            <div className="flex w-full items-start gap-3" key={index}>
-                                                                                <div className="relative h-6 w-6 shrink-0 rounded-full bg-[#dbf9e6]">
-                                                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                                                        <g id="Check icon">
-                                                                                            <path
-                                                                                                d="M0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12Z"
-                                                                                                fill="#DCFAE6" />
-                                                                                            <path id="Icon" fillRule="evenodd" clipRule="evenodd"
-                                                                                                d="M17.096 7.39016L9.93602 14.3002L8.03602 12.2702C7.68602 11.9402 7.13602 11.9202 6.73602 12.2002C6.34602 12.4902 6.23602 13.0002 6.47602 13.4102L8.72602 17.0702C8.94602 17.4102 9.32601 17.6202 9.75601 17.6202C10.166 17.6202 10.556 17.4102 10.776 17.0702C11.136 16.6002 18.006 8.41016 18.006 8.41016C18.906 7.49016 17.816 6.68016 17.096 7.38016V7.39016Z"
-                                                                                                fill="#079455" />
-                                                                                        </g>
-                                                                                    </svg>
-
-                                                                                </div>
-                                                                                <div className="min-w-0 flex-1">
-                                                                                    <div className="text-base font-semibold leading-7 text-[#344054] sm:text-lg">
-                                                                                        {list?.value}
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        ))
-                                                                    }
+                                                                    <div className="min-w-0 flex-1 text-[#475467] text-base sm:text-lg leading-7">
+                                                                        {list?.value}
+                                                                    </div>
 
                                                                 </div>
                                                             </div>
+                                                        ))
+                                                    }
+
+                                                </div>
+
+                                                {/* Description */}
+                                                <div className="w-full py-6">
+                                                    <div className="text-base sm:text-lg font-normal leading-7 text-[#475467]">
+                                                        {sponsorship?.description}
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* Right Features Card */}
+                                            {sponsorship?.features?.length > 0 && (
+                                                <div className="w-full min-w-0 lg:py-5">
+
+                                                    <div className="w-full rounded-2xl border border-[#e4e7ec] bg-white shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)]">
+
+                                                        <div className="grid grid-cols-1 gap-4 px-5 py-6 sm:px-8 sm:py-8">
+
+                                                            {sponsorship.features.map((list: any, index: number) => (
+                                                                <div className="flex items-start gap-3 min-w-0" key={index}>
+
+                                                                    <div className="w-6 h-6 shrink-0 rounded-full bg-[#DCFAE6]">
+                                                                        <svg width="24" height="24" viewBox="0 0 24 24"
+                                                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                            <path
+                                                                                d="M0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12Z"
+                                                                                fill="#DCFAE6"
+                                                                            />
+                                                                            <path
+                                                                                d="M17.096 7.39016L9.93602 14.3002L8.03602 12.2702C7.68602 11.9402 7.13602 11.9202 6.73602 12.2002C6.34602 12.4902 6.23602 13.0002 6.47602 13.4102L8.72602 17.0702C8.94602 17.4102 9.32601 17.6202 9.75601 17.6202C10.166 17.6202 10.556 17.4102 10.776 17.0702C11.136 16.6002 18.006 8.41016 18.006 8.41016C18.906 7.49016 17.816 6.68016 17.096 7.38016V7.39016Z"
+                                                                                fill="#079455"
+                                                                            />
+                                                                        </svg>
+                                                                    </div>
+
+                                                                    <div className="min-w-0 flex-1 text-base sm:text-lg font-semibold leading-7 text-[#344054]">
+                                                                        {list?.value}
+                                                                    </div>
+                                                                </div>
+                                                            ))}
                                                         </div>
                                                     </div>
                                                 </div>
-                                            }
+                                            )}
                                         </div>
                                     </div>
                                     <div
@@ -505,8 +510,8 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
 
                 </section>
 
-                <section className="mt-8 border-b border-[#45a7c5]">
-                    <div className="mx-auto w-[calc(100%-2rem)] max-w-7xl sm:w-[90%]">
+                <section className=" border-b border-[#45a7c5]">
+                    <div className="mx-auto w-[calc(100%-2rem)] sm:w-[90%]">
                         <div className="">
 
                             <div className="grid grid-cols-1 gap-8 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,384px)] lg:gap-12">
@@ -532,8 +537,6 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
                                                     ))
                                                 }
                                             </div>
-
-
                                         </div>
                                     }
 
