@@ -26,7 +26,7 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
   };
 
   return (
-    <div className="mt-6 grid w-full grid-cols-1 gap-8 bg-white sm:mt-10 lg:grid-cols-6 lg:gap-2">
+    <div className="grid w-full grid-cols-1 gap-8 bg-white sm:mt-10 lg:grid-cols-6 lg:gap-2 mx-auto w-[calc(100%-1rem)] sm:w-[90%]">
       <div className="flex w-full flex-col items-start gap-8 lg:col-span-4 lg:gap-12">
         <div className="flex-col justify-start items-start gap-6 flex">
           <div className="self-stretch  flex-col justify-start items-start gap-4 flex">

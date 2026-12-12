@@ -88,7 +88,7 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
 
         return (
             <>
-                <section className="mx-auto w-[calc(100%-1rem)] sm:w-[90%]">
+                <section className="">
                     <AddToCardComponent courseData={{ ...courseData, id: courseId }} instructor={instructor} />
                 </section >
 
