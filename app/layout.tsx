@@ -11,6 +11,7 @@ import { getCommonData } from "@/services/common";
 import DisableDevTools from "@/components/shared/DisableDevTools";
 import FocusFirstInvalidField from "@/components/shared/FocusFirstInvalidField";
 import GoogleAnalyticsPageView from "@/components/shared/GoogleAnalyticsPageView";
+import ClearBrowserStorage from "@/components/shared/ClearBrowserStorage";
 
 const inter = Inter({ subsets: ['latin'] });
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
@@ -48,9 +49,10 @@ export default function RootLayout({
       <body className={inter.className}>
         <ApolloWrapper>
           <>
+            <ClearBrowserStorage />
             <FocusFirstInvalidField />
             {children}
-            {/* <CookieConsent /> */}
+            <CookieConsent />
           </>
         </ApolloWrapper>
 
