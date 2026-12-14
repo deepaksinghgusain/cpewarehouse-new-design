@@ -22,6 +22,7 @@ const LearnerNavBar = () => {
     const dispatch = useDispatch();
     const user = useSelector((state: RootState) => state.user.user as any);
     const cartItemsCount = useSelector((state: RootState) => state.cart.items?.length ?? 0);
+    const logoUrl = useSelector((state: RootState) => state.common.logoUrl);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const isMounted = useSyncExternalStore(
         subscribeToMount,
@@ -56,14 +57,16 @@ const LearnerNavBar = () => {
         <div className="sticky top-0 z-50 flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 bg-white px-4 py-4 sm:px-6 lg:flex-nowrap lg:gap-0 lg:px-8 lg:py-5">
 
             <Link href="/" className="lg:hidden" aria-label="Go to homepage">
-                <Image
-                    src="/assets/images/logo.png"
-                    alt="CPE Warehouse"
-                    width={120}
-                    height={42}
-                    className="h-10 w-auto object-contain"
-                    priority
-                />
+                {logoUrl && (
+                    <Image
+                        src={logoUrl}
+                        alt="CPE Warehouse"
+                        width={120}
+                        height={42}
+                        className="h-10 w-auto object-contain"
+                        priority
+                    />
+                )}
             </Link>
 
             {/* LEFT MENU */}

@@ -95,7 +95,7 @@ export function CartComponent({ trigger }: { trigger?: React.ReactElement }) {
                         )}
                     </SheetTrigger>
 
-                    <SheetContent className="w-full sm:max-w-lg flex flex-col z-1000 bg-white border border-gay-200">
+                    <SheetContent className="w-full sm:max-w-lg flex flex-col z-[60] bg-white border border-gay-200">
                         <SheetHeader>
                             <SheetTitle className="text-2xl font-bold">
                                 Shopping Cart
