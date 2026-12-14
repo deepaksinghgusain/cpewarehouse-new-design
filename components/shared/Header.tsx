@@ -1,5 +1,5 @@
 "use client"
-import { getCommonData } from '@/services/common'
+import { getCommonLogoUrl } from '@/services/common'
 import Image from 'next/image'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
@@ -9,6 +9,7 @@ import { CartComponent } from './cart'
 import { useSelector, useDispatch } from 'react-redux'
 import { RootState, AppDispatch } from '@/store/store'
 import { userLogoutRequest } from '@/store/actions/user-actions'
+import { setLogoUrl } from '@/store/reducers/common-reducer'
 import { useRouter } from 'next/navigation'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu'
 import { ChevronDown, Menu } from 'lucide-react'
@@ -17,20 +18,12 @@ import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger 
 export const Header = () => {
     const [mounted, setMounted] = useState(false);
 
-    const [logo, setLogo] = useState("");
     const pathname = usePathname();
     const router = useRouter();
     const dispatch = useDispatch<AppDispatch>()
+    const logo = useSelector((state: RootState) => state.common.logoUrl)
     const user: any = useSelector((state: RootState) => state.user.user)
     const isAuthenticated = useSelector((state: RootState) => state.user.isAuthenticated)
-
-    const getHeaderData = async () => {
-        const response: any = await getCommonData()
-
-        let logo = `${process.env.NEXT_PUBLIC_IMAGE_END_POINT}` + response?.data?.attributes?.headerLogo?.data?.attributes?.url;
-
-        setLogo(logo)
-    }
 
     const handleLogout = () => {
         dispatch(userLogoutRequest())
@@ -40,9 +33,23 @@ export const Header = () => {
     }
 
     useEffect(() => {
-        getHeaderData();
         setMounted(true);
     }, [])
+
+    useEffect(() => {
+        if (logo) return;
+
+        let isMounted = true;
+        const loadLogo = async () => {
+            const logoUrl = await getCommonLogoUrl();
+            if (isMounted && logoUrl) dispatch(setLogoUrl(logoUrl));
+        };
+
+        loadLogo();
+        return () => {
+            isMounted = false;
+        };
+    }, [dispatch, logo])
 
     if (mounted) {
 

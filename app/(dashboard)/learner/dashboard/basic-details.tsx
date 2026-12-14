@@ -705,25 +705,14 @@ const BasicDetails = () => {
 
         setPastEvents(pastEvents)
 
+        const currentYear = new Date().getFullYear();
         availableYears = [...new Set([
+            currentYear,
             ...Object.keys(fieldCreditMapByYear).map(Number),
             ...eventYears,
         ])].sort((a, b) => b - a);
         setAvailableYears(availableYears);
-
-        const currentYear = new Date().getFullYear();
-        const sortedEventYears = [...eventYears].sort((a, b) => a - b);
-        const creditYears = Object.keys(fieldCreditMapByYear)
-            .map(Number)
-            .sort((a, b) => b - a);
-        const initialYear = creditYears[0]
-            ?? (eventYears.has(currentYear)
-            ? currentYear
-            : sortedEventYears.find((year) => year >= currentYear)
-                ?? sortedEventYears[sortedEventYears.length - 1]
-                ?? availableYears[0]
-                ?? currentYear);
-        setSelectedYear(initialYear);
+        setSelectedYear(currentYear);
 
         const nextCertificatesByYear: { [year: number]: { fieldOfStudy: string, credit: number }[] } = {};
         for (const year of availableYears) {

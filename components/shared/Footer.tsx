@@ -4,30 +4,42 @@ import { getCommonData } from '@/services/common';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@/store/store';
+import { setFooterData } from '@/store/reducers/common-reducer';
 
 const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_END_POINT}`
 
 export const Footer = () => {
-  const [footerTop, setFooterTop] = useState<any>({})
-  const [footerMiddle, setFooterMiddle] = useState<any>({})
-  const [footerBottom, setFooterBottom] = useState<any>({})
-
-  const getFooterData = async () => {
-    const response: any = await getCommonData()
-
-    if (response) {
-      setFooterTop(response.data.attributes.footer_top)
-      setFooterMiddle(response.data.attributes.footer_middle)
-      setFooterBottom(response.data.attributes.footer_bottom)
-    }
-  }
-
+  const dispatch = useDispatch<AppDispatch>();
+  const { footerTop, footerMiddle, footerBottom, footerLoaded } = useSelector(
+    (state: RootState) => state.common,
+  );
   const pathname = usePathname();
 
   useEffect(() => {
+    if (footerLoaded) return;
+
+    let isMounted = true;
+    const getFooterData = async () => {
+      const response = await getCommonData();
+      const attributes = response?.data?.attributes;
+
+      if (isMounted && attributes) {
+        dispatch(setFooterData({
+          footerTop: attributes.footer_top ?? null,
+          footerMiddle: attributes.footer_middle ?? null,
+          footerBottom: attributes.footer_bottom ?? null,
+        }));
+      }
+    };
+
     getFooterData();
-  }, [])
+    return () => {
+      isMounted = false;
+    };
+  }, [dispatch, footerLoaded])
 
   if (pathname !== "/login" && pathname !== "/register") {
 
@@ -50,19 +62,19 @@ export const Footer = () => {
           </div>
 
           {
-            footerMiddle?.length > 0 &&
+            footerMiddle && footerMiddle.length > 0 &&
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 px-8 py-10 text-sm text-gray-700">
               {
-                footerMiddle.map((list: any, index: number) => (
+                footerMiddle.map((list, index) => (
                   <div key={index}>
                     <h3 className="text-gray-900 font-medium mb-4">{list.title}</h3>
 
                     <ul className="space-y-2">
                       {
-                        list.item.length > 0 && list.item.map((item: any, index: number) => (
+                        list.item.length > 0 && list.item.map((item, index) => (
                           <li key={index}>
                             <Link href={item.href ?? ""} className="hover:underline">
-                              {item.icon.data ? <Image src={imageUrl + item.icon?.data?.attributes?.url} alt="icon" height={15} width={15} /> : item.label}
+                              {item.icon?.data ? <Image src={imageUrl + item.icon.data.attributes?.url} alt="icon" height={15} width={15} /> : item.label}
                             </Link>
                           </li>
                         ))

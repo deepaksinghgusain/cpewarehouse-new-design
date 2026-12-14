@@ -6,11 +6,16 @@ import { ChevronDown, Search } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation';
-import React, { useState } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { userLogoutRequest } from '@/store/actions/user-actions';
 import { RootState } from '@/store/store';
 import { imageUrl } from '@/lib/constants';
+import { CartComponent } from '@/components/shared/cart';
+
+const subscribeToMount = () => () => {};
+const getMountedSnapshot = () => true;
+const getServerMountedSnapshot = () => false;
 
 const LearnerNavBar = () => {
     const router = useRouter();
@@ -18,8 +23,14 @@ const LearnerNavBar = () => {
     const user = useSelector((state: RootState) => state.user.user as any);
     const cartItemsCount = useSelector((state: RootState) => state.cart.items?.length ?? 0);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const isMounted = useSyncExternalStore(
+        subscribeToMount,
+        getMountedSnapshot,
+        getServerMountedSnapshot,
+    );
 
-    const profileImage = user?.profileImage?.url
+    const visibleCartItemsCount = isMounted ? cartItemsCount : 0;
+    const profileImage = isMounted && user?.profileImage?.url
         ? `${imageUrl}${user.profileImage.url}`
         : "https://placehold.co/29x29";
 
@@ -106,14 +117,22 @@ const LearnerNavBar = () => {
                 </div>
 
                 {/* cart icon with counter */}
-                <div className="relative w-12 h-12 flex items-center justify-center">
-                    <img src="/assets/icons/cart-image.png" className="w-8 h-8" alt="cart" />
-                    {cartItemsCount > 0 && (
-                        <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-semibold text-white">
-                            {cartItemsCount}
-                        </span>
-                    )}
-                </div>
+                <CartComponent
+                    trigger={
+                        <button
+                            type="button"
+                            aria-label={`Open shopping cart${visibleCartItemsCount > 0 ? `, ${visibleCartItemsCount} items` : ""}`}
+                            className="relative flex h-12 w-12 items-center justify-center rounded-md hover:bg-gray-50"
+                        >
+                            <Image src="/assets/icons/cart-image.png" width={32} height={32} className="h-8 w-8" alt="" />
+                            {visibleCartItemsCount > 0 && (
+                                <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-semibold text-white">
+                                    {visibleCartItemsCount}
+                                </span>
+                            )}
+                        </button>
+                    }
+                />
 
                 {/* avatar */}
                 <img
@@ -127,7 +146,7 @@ const LearnerNavBar = () => {
                     <DropdownMenuTrigger asChild>
                         <button className="px-4 py-2.5 cursor-pointer bg-white rounded-lg border border-gray-300 shadow-sm flex items-center gap-2">
                             <span className="max-w-[120px] truncate text-base font-semibold text-slate-700 sm:max-w-none">
-                                {user?.firstName || user?.username || 'My Account'}
+                                {isMounted ? user?.firstName || user?.username || 'My Account' : 'My Account'}
                             </span>
                             <ChevronDown className="w-4 h-4" />
                         </button>

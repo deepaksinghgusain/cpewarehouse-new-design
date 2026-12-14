@@ -33,7 +33,7 @@ const getCartItemPrice = (item: any) => {
     return price
 }
 
-export function CartComponent() {
+export function CartComponent({ trigger }: { trigger?: React.ReactElement }) {
     const [mounted, setMounted] = useState(false)
     const dispatch = useDispatch<AppDispatch>()
 
@@ -83,14 +83,16 @@ export function CartComponent() {
             <div className="flex items-center justify-center bg-white ">
                 <Sheet open={open} onOpenChange={setOpen}>
                     <SheetTrigger asChild>
-                        <Button variant="default" className="relative rounded-2xl px-2 sm:px-6">
-                            <Image src="/assets/images/cart.gif" height={30} width={30} className="h-[30px] w-[30px]" alt="" />
-                            {isAuthenticated && cartItems.length > 0 && (
-                                <Badge className="bg-blue-600 text-white absolute -top-1 right-[6px]">
-                                    {cartItems.length}
-                                </Badge>
-                            )}
-                        </Button>
+                        {trigger ?? (
+                            <Button variant="default" className="relative rounded-2xl px-2 sm:px-6" aria-label="Open shopping cart">
+                                <Image src="/assets/images/cart.gif" height={30} width={30} className="h-[30px] w-[30px]" alt="" />
+                                {isAuthenticated && cartItems.length > 0 && (
+                                    <Badge className="bg-blue-600 text-white absolute -top-1 right-[6px]">
+                                        {cartItems.length}
+                                    </Badge>
+                                )}
+                            </Button>
+                        )}
                     </SheetTrigger>
 
                     <SheetContent className="w-full sm:max-w-lg flex flex-col z-1000 bg-white border border-gay-200">

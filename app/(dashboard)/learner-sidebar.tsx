@@ -1,12 +1,15 @@
 "use client";
 
-import { getCommonData } from "@/services/common";
+import { getCommonLogoUrl } from "@/services/common";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { Award } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/store/store";
+import { setLogoUrl } from "@/store/reducers/common-reducer";
 
 const menuItems = [
     {
@@ -34,16 +37,9 @@ const menuItems = [
 export default function LearnerSidebar() {
 
     const pathName = usePathname();
-    const [logo, setLogo] = useState("");
+    const dispatch = useDispatch<AppDispatch>();
+    const logo = useSelector((state: RootState) => state.common.logoUrl);
     const [isSubscriptionExpired, setIsSubscriptionExpired] = useState(false);
-
-    const getHeaderData = async () => {
-        const response: any = await getCommonData()
-
-        let logo = `${process.env.NEXT_PUBLIC_IMAGE_END_POINT}` + response?.data?.attributes?.headerLogo?.data?.attributes?.url;
-
-        setLogo(logo)
-    }
 
     async function getUserSubscription() {
 
@@ -86,9 +82,23 @@ export default function LearnerSidebar() {
     }
 
     useEffect(() => {
-        getHeaderData();
         getUserSubscription();
     }, [])
+
+    useEffect(() => {
+        if (logo) return;
+
+        let isMounted = true;
+        const loadLogo = async () => {
+            const logoUrl = await getCommonLogoUrl();
+            if (isMounted && logoUrl) dispatch(setLogoUrl(logoUrl));
+        };
+
+        loadLogo();
+        return () => {
+            isMounted = false;
+        };
+    }, [dispatch, logo])
 
 
     return (
@@ -110,7 +120,7 @@ export default function LearnerSidebar() {
             </div>
 
             {/* Top Section */}
-            <div className="pt-8 flex flex-col gap-8 mb-5">
+            <div className="pt-8 flex flex-col gap-8 mb-0">
 
                 {/* Navigation */}
                 <div className="px-4 flex z-0 flex-col gap-2">
@@ -202,7 +212,7 @@ export default function LearnerSidebar() {
                             <Link
                                 key={index}
                                 href={item.href}
-                                className={`flex items-center gap-3 px-3 py-4 rounded-md cursor-pointer text-gray-500 hover:text-indigo-600 transition-colors ${pathName === item.href ? "text-indigo-600 bg-indigo-50" : "text-gray-500 hover:text-indigo-600"}`}
+                                className={`flex items-center gap-3 px-3 py-2 rounded-md cursor-pointer text-gray-500 hover:text-indigo-600 transition-colors ${pathName === item.href ? "text-indigo-600 bg-indigo-50" : "text-gray-500 hover:text-indigo-600"}`}
                             >
                                 {icon}
 
@@ -234,7 +244,7 @@ export default function LearnerSidebar() {
                         {/* Image */}
                         <img
                             src="/assets/images/package.png"
-                            className="rounded-md w-full h-[160px] object-cover"
+                            className="rounded-md w-full h-[160px] object-contain"
                             alt="upgrade"
                         />
 

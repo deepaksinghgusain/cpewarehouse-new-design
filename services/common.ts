@@ -14,6 +14,14 @@ export async function getCommonData() {
     return await apiFetch(url)
 }
 
+export async function getCommonLogoUrl(): Promise<string | null> {
+    const response = await getCommonData();
+    const logoPath = response?.data?.attributes?.headerLogo?.data?.attributes?.url;
+    const imageEndpoint = process.env.NEXT_PUBLIC_IMAGE_END_POINT;
+
+    return logoPath && imageEndpoint ? `${imageEndpoint}${logoPath}` : null;
+}
+
 export async function getHomePageSection() {
     const url = process.env.NEXT_PUBLIC_API_BASE_URL + "/api/homepage?populate=deep";
     return await apiFetch(url)
