@@ -158,7 +158,7 @@ export const Header = () => {
 
                     </div>
 
-                    <div aria-hidden="true" className="hidden h-[84px] lg:block" />
+                    <div aria-hidden="true" className="h-[124px] sm:h-[136px] lg:h-[84px]" />
 
                         <section className="hidden w-full border-b border-gray-200 bg-white lg:block">
                             <div className="container mx-auto">

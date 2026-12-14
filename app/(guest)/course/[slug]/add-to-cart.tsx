@@ -4,20 +4,13 @@ import AddToCart from "@/components/courses/add-to-cart";
 import EnrollNowCart from "@/components/courses/enroll-now";
 import ShareWithColleague from "@/components/share/ShareWithColleague";
 import { imageUrl } from "@/lib/constants";
-import { getCart } from "@/services/cart";
 import { ChevronRight } from "lucide-react";
 import { toUserTZ } from '@/lib/dates';
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
-  // convert UTC dates to user's timezone when rendering
-
-  const router = useRouter();
-
   const [seats, setSeats] = useState(1);
-  const [addItems, setAddItems] = useState(1);
   const [showShareModal, setShowShareModal] = useState(false);
 
   const selectedCourse: any = {
@@ -27,7 +20,7 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
 
   return (
     <div className="grid w-full grid-cols-1 gap-8 bg-white sm:mt-10 lg:grid-cols-6 lg:gap-2 mx-auto w-[calc(100%-1rem)] sm:w-[90%]">
-      <div className="flex w-full flex-col items-start gap-8 lg:col-span-4 lg:gap-12">
+      <div className="flex w-full flex-col items-start gap-8 lg:col-span-4 lg:gap-12 p-4 sm:p-0">
         <div className="flex-col justify-start items-start gap-6 flex">
           <div className="self-stretch  flex-col justify-start items-start gap-4 flex">
             <div className="justify-start items-center gap-3 inline-flex">
