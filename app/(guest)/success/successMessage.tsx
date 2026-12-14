@@ -76,27 +76,55 @@ const SuccessMessage = ({ session_id, orderFreeId }: { session_id: any; orderFre
     const dispatch = useDispatch();
 
     const getOrderDetail = async () => {
-        const res = await getOrderBySessinId(session_id as string);
-        let orderId = res.orders.data[0].id
-        let title = `CPE Warehouse-success#${orderId}`;
+        try {
+            const res = await getOrderBySessinId(session_id as string);
+            const order = res.orders?.data?.[0];
 
-        setOrderId(orderId)
+            if (!order) {
+                console.error("Unable to find order for completed checkout", session_id);
+            } else {
+                setOrderId(order.id);
 
-        let itemsArray: any = [];
+                const attributes = order.attributes;
+                const orderStatus = attributes.orderStatus;
+                const purchaseValue = Number(attributes.finalPrice);
 
-        if (res.orders.data.length > 0) {
-            if (res.orders.data[0].attributes.orderStatus == 'succeeded' || res.orders.data[0].attributes.orderStatus == 'pending') {
-                res.orders.data[0].attributes.OrderItems.map((od: any) => {
-                    itemsArray.push({
-                        "id": od.courseId > 0 ? od.courseId : od.packageId,
-                        "name": od.title,
-                        "quantity": od.Enrolls.length,
-                        "price": od.price,
-                        "category": 'TaxCourse',
-                        "brand": "CPE",
-                    })
-                })
+                if (
+                    window.gtag &&
+                    (orderStatus === "succeeded" || orderStatus === "pending") &&
+                    Number.isFinite(purchaseValue) &&
+                    purchaseValue >= 0
+                ) {
+                    const items = (attributes.OrderItems || []).map((item: {
+                        courseId?: number | string | null;
+                        packageId?: number | string | null;
+                        title?: string | null;
+                        finalPrice?: number | string | null;
+                        price?: number | string | null;
+                        Enrolls?: unknown[] | null;
+                    }) => {
+                        const quantity = Number(item.Enrolls?.length) || 1;
+                        const itemPrice = Number(item.finalPrice ?? item.price);
+
+                        return {
+                            item_id: String(item.courseId || item.packageId || ""),
+                            item_name: item.title,
+                            item_category: "TaxCourse",
+                            ...(Number.isFinite(itemPrice) ? { price: itemPrice } : {}),
+                            quantity,
+                        };
+                    });
+
+                    window.gtag("event", "purchase", {
+                        transaction_id: String(order.id),
+                        value: purchaseValue,
+                        currency: "USD",
+                        items,
+                    });
+                }
             }
+        } catch (error) {
+            console.error("Unable to track completed purchase in Google Analytics", error);
         }
 
         dispatch(clearCartRequest())

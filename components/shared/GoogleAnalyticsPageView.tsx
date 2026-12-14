@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 declare global {
   interface Window {
-    gtag?: (command: string, action: string, parameters: Record<string, string>) => void;
+    gtag?: (command: string, action: string, parameters: Record<string, unknown>) => void;
   }
 }
 
