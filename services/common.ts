@@ -17,9 +17,24 @@ export async function getCommonData() {
 export async function getCommonLogoUrl(): Promise<string | null> {
     const response = await getCommonData();
     const logoPath = response?.data?.attributes?.headerLogo?.data?.attributes?.url;
-    const imageEndpoint = process.env.NEXT_PUBLIC_IMAGE_END_POINT;
+    const imageEndpoint = process.env.NEXT_PUBLIC_IMAGE_END_POINT?.trim();
 
-    return logoPath && imageEndpoint ? `${imageEndpoint}${logoPath}` : null;
+    if (typeof logoPath !== "string" || !logoPath.trim()) return null;
+
+    const normalizedLogoPath = logoPath.trim();
+    const isAbsoluteUrl = /^https?:\/\//i.test(normalizedLogoPath);
+    if (!imageEndpoint && !isAbsoluteUrl) return null;
+
+    const logoUrl = imageEndpoint
+        ? new URL(
+            normalizedLogoPath.replace(/^\/+/, ""),
+            `${imageEndpoint.replace(/\/+$/, "")}/`
+        )
+        : new URL(normalizedLogoPath);
+
+    return logoUrl.protocol === "http:" || logoUrl.protocol === "https:"
+        ? logoUrl.href
+        : null;
 }
 
 export async function getHomePageSection() {

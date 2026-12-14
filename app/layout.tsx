@@ -7,7 +7,7 @@ import { ToastContainer } from 'react-toastify';
 import CookieConsent from '@/components/shared/CookieConsent';
 
 import { Inter } from 'next/font/google';
-import { getCommonData } from "@/services/common";
+import { getCommonLogoUrl } from "@/services/common";
 import DisableDevTools from "@/components/shared/DisableDevTools";
 import FocusFirstInvalidField from "@/components/shared/FocusFirstInvalidField";
 import GoogleAnalyticsPageView from "@/components/shared/GoogleAnalyticsPageView";
@@ -19,22 +19,18 @@ const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
 console.log("googleAnalyticsId", googleAnalyticsId);
 
 export async function generateMetadata(): Promise<Metadata> {
-  const response: any = await getCommonData()
-
-  let logo = `${process.env.NEXT_PUBLIC_IMAGE_END_POINT}` + response?.data?.attributes?.headerLogo?.data?.attributes?.url;
+  let logo: string | null = null;
+  try {
+    logo = await getCommonLogoUrl();
+  } catch (error) {
+    console.error("Unable to load the site logo for metadata", error);
+  }
 
   return {
     title: "CPE Warehouse",
 
     icons: {
-      icon: logo
-        ? [
-          {
-            url: logo,
-            type: "image/png",
-          },
-        ]
-        : "/favicon.ico",
+      icon: logo ?? "/assets/images/logo.png",
     },
   };
 }
