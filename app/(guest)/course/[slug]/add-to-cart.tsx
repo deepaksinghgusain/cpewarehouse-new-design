@@ -207,7 +207,7 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                   </div>
                 )}
 
-              <div className="grid w-full grid-cols-1 items-stretch gap-3 px-5 pt-3 min-[480px]:grid-cols-2 sm:px-6">
+              <div className="grid w-full grid-cols-1 items-stretch gap-6 px-5 pt-3 min-[480px]:grid-cols-2 sm:px-6">
                 <EnrollNowCart
                   course={selectedCourse}
                   quantity={seats}

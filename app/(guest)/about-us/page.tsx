@@ -398,9 +398,9 @@ const AboutPage = async () => {
             <div className="grid w-full grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {ourTeam.team.length > 0 && ourTeam.team.map((team: any, index: number) => (
                 <div
-                  className={`inline-flex w-full max-w-60 flex-col items-center justify-center gap-5 ${
+                  className={`inline-flex w-full max-w-60 flex-col items-center justify-start gap-5 ${
                     index === ourTeam.team.length - 1 && ourTeam.team.length % 2 === 1
-                      ? 'sm:col-span-2 sm:justify-self-center'
+                      ? 'sm:justify-self-center'
                       : ''
                   } ${
                     index === ourTeam.team.length - 1 && ourTeam.team.length % 4 === 1
@@ -409,9 +409,13 @@ const AboutPage = async () => {
                   }`}
                   key={index}
                 >
-                  <div className="w-24 h-24 relative rounded-full">
-                    <div className="w-24 h-24 left-0 top-0 absolute rounded-full border-[0.75px] border-Component-colors-Components-Avatars-avatar-contrast-border/10">
-                      <img src={ imageUrl + team.image.data.attributes.url } alt="" />
+                  <div className="relative size-24 rounded-full">
+                    <div className="absolute left-0 top-0 size-24 overflow-hidden rounded-full border-[0.75px]">
+                      <img
+                        className="size-full object-cover"
+                        src={imageUrl + team.image.data.attributes.url}
+                        alt={team.name}
+                      />
                     </div>
                   </div>
                   <div className="self-stretch flex flex-col justify-start items-center gap-4">
