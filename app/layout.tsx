@@ -19,18 +19,11 @@ const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
 console.log("googleAnalyticsId", googleAnalyticsId);
 
 export async function generateMetadata(): Promise<Metadata> {
-  let logo: string | null = null;
-  try {
-    logo = await getCommonLogoUrl();
-  } catch (error) {
-    console.error("Unable to load the site logo for metadata", error);
-  }
-
   return {
     title: "CPE Warehouse",
 
     icons: {
-      icon: logo ?? "/assets/images/logo.png",
+      icon: "/favicon.png",
     },
   };
 }
