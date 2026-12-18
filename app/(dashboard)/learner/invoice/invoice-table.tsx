@@ -10,6 +10,43 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { Button } from "@/components/ui/button";
 
+async function getInvoiceLogoDataUrl(): Promise<string> {
+  const response = await fetch("/api/invoice-logo");
+
+  if (!response.ok) {
+    throw new Error("Unable to load the invoice logo");
+  }
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+
+  try {
+    const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const logo = new Image();
+      logo.onload = () => resolve(logo);
+      logo.onerror = () => reject(new Error("Unable to prepare the invoice logo"));
+      logo.src = objectUrl;
+    });
+
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth * 2;
+    canvas.height = image.naturalHeight * 2;
+
+    const context = canvas.getContext("2d");
+    if (!context) {
+      throw new Error("Unable to prepare the invoice logo");
+    }
+
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    return canvas.toDataURL("image/png");
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 function InvoiceCard({ invoice, invoicesTem }: any) {
   const [err, setErr] = useState("");
   const [isDownloadingInvoice, setIsDownloadingInvoice] = useState(false);
@@ -71,8 +108,15 @@ function InvoiceCard({ invoice, invoicesTem }: any) {
     try {
       const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + url);
       const template = await response.text();
+      const logoDataUrl = await getInvoiceLogoDataUrl();
 
-      let html = template
+      const templateWithLogo = template.replace(
+        /(<img\b[^>]*\bsrc=["'])[^"']+(["'][^>]*>)/i,
+        (_match, prefix: string, suffix: string) =>
+          `${prefix}${logoDataUrl}${suffix}`
+      );
+
+      let html = templateWithLogo
         .replace(
           "{{userName}}",
           user.firstName + " " + user.lastName
@@ -92,6 +136,7 @@ function InvoiceCard({ invoice, invoicesTem }: any) {
       const doc = new jsPDF("p", "pt", [595, 841.89]);
 
       doc.html(html, {
+        html2canvas: { useCORS: true, allowTaint: false, imageTimeout: 15000 },
         callback: function (doc) {
           let rectX = 210;
           let rectYFix = 229 + totalItems * 30;
