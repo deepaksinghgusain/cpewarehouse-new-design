@@ -2,9 +2,44 @@
 
 import { contactUs } from '@/services/contact-us'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { z } from 'zod'
-import { Check, X } from 'lucide-react'
+import { Check, RefreshCw, X } from 'lucide-react'
+
+type CaptchaChallenge = {
+    code: string
+    imageUrl: string
+}
+
+const captchaCharacters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+
+const createCaptchaChallenge = (initialCode?: string): CaptchaChallenge => {
+    const code = initialCode || Array.from(
+        { length: 5 },
+        () => captchaCharacters[Math.floor(Math.random() * captchaCharacters.length)]
+    ).join('')
+
+    const characters = code.split('').map((character, index) => (
+        `<text x="${30 + index * 30}" y="${38 + (index % 2 ? 5 : -2)}" ` +
+        `transform="rotate(${index % 2 ? 8 : -8} ${30 + index * 30} 34)" ` +
+        `font-family="Arial, sans-serif" font-size="30" font-weight="bold" ` +
+        `fill="${index % 2 ? '#1d4ed8' : '#0f172a'}">${character}</text>`
+    )).join('')
+
+    const svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="56" viewBox="0 0 180 56">',
+        '<rect width="180" height="56" rx="10" fill="#f8fafc"/>',
+        '<path d="M0 18 L180 42 M0 43 L180 12" stroke="#cbd5e1" stroke-width="2"/>',
+        '<circle cx="24" cy="14" r="3" fill="#94a3b8"/><circle cx="152" cy="45" r="4" fill="#94a3b8"/>',
+        characters,
+        '</svg>',
+    ].join('')
+
+    return {
+        code,
+        imageUrl: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
+    }
+}
 
 // Zod validation schema
 const contactFormSchema = z.object({
@@ -19,6 +54,7 @@ const contactFormSchema = z.object({
     qType: z.string().trim().min(1, "Please select a category"),
     message: z.string().trim().min(1, "Message is required").min(10, "Message must be at least 10 characters"),
     agreeToPrivacy: z.boolean().refine((val) => val === true, "You must agree to the Privacy Policy"),
+    captchaAnswer: z.string().trim().min(1, "Please solve the CAPTCHA"),
 })
 
 type ContactFormData = z.infer<typeof contactFormSchema>
@@ -108,6 +144,13 @@ const ContactForm = () => {
     const [showSuccessModal, setShowSuccessModal] = useState(false)
     const [showErrorModal, setShowErrorModal] = useState(false)
     const [errorMessage, setErrorMessage] = useState("")
+    const [captchaChallenge, setCaptchaChallenge] = useState<CaptchaChallenge>(
+        () => createCaptchaChallenge('A7K9P')
+    )
+
+    useEffect(() => {
+        setCaptchaChallenge(createCaptchaChallenge())
+    }, [])
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         const { name, value, type } = e.currentTarget
@@ -131,11 +174,24 @@ const ContactForm = () => {
         setShowSuccessModal(false)
         // Reset form after closing success modal
         setFormData({ countryCode: 'US' })
+        setCaptchaChallenge(createCaptchaChallenge())
     }
 
     const handleCloseErrorModal = () => {
         setShowErrorModal(false)
         setErrorMessage("")
+    }
+
+    const handleRefreshCaptcha = () => {
+        setCaptchaChallenge(createCaptchaChallenge())
+        setFormData(prev => ({
+            ...prev,
+            captchaAnswer: "",
+        }))
+        setErrors(prev => ({
+            ...prev,
+            captchaAnswer: undefined,
+        }))
     }
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -153,10 +209,18 @@ const ContactForm = () => {
                 qType: formData.qType ?? "",
                 message: formData.message ?? "",
                 agreeToPrivacy: Boolean(formData.agreeToPrivacy),
+                captchaAnswer: formData.captchaAnswer ?? "",
             }
 
             // Validate form data against schema
             const validatedData = contactFormSchema.parse(normalizedData)
+
+            if (validatedData.captchaAnswer.toUpperCase() !== captchaChallenge.code) {
+                setErrors({ captchaAnswer: "Incorrect CAPTCHA answer" })
+                setErrorMessage("Incorrect CAPTCHA answer. Please try again.")
+                setShowErrorModal(true)
+                return
+            }
             
             // If validation passes, submit the form
             const res = await contactUs(validatedData)
@@ -385,6 +449,47 @@ const ContactForm = () => {
                             <br />
                             {errors.agreeToPrivacy && (
                                 <p className="text-sm text-red-600">{errors.agreeToPrivacy}</p>
+                            )}
+                        </div>
+
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium text-slate-700">
+                                CAPTCHA *
+                            </label>
+                            <div className="flex items-center gap-3">
+                                <Image
+                                    src={captchaChallenge.imageUrl}
+                                    alt="CAPTCHA image"
+                                    width={180}
+                                    height={56}
+                                    unoptimized
+                                    className="h-14 w-[180px] rounded-2xl border border-slate-300"
+                                />
+                                <input
+                                    type="text"
+                                    name="captchaAnswer"
+                                    placeholder="Enter code"
+                                    value={formData.captchaAnswer || ""}
+                                    onChange={handleInputChange}
+                                    aria-invalid={Boolean(errors.captchaAnswer)}
+                                    className={`h-12 w-28 rounded-2xl border bg-white px-4 text-base text-slate-900 outline-none transition ${
+                                        errors.captchaAnswer
+                                            ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                            : "border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                    }`}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={handleRefreshCaptcha}
+                                    aria-label="Get a new CAPTCHA"
+                                    title="Get a new CAPTCHA"
+                                    className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-2xl border border-slate-300 text-slate-700 transition hover:bg-slate-50"
+                                >
+                                    <RefreshCw className="h-5 w-5" />
+                                </button>
+                            </div>
+                            {errors.captchaAnswer && (
+                                <p className="text-sm text-red-600">{errors.captchaAnswer}</p>
                             )}
                         </div>
 
