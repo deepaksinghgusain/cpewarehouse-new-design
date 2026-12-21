@@ -219,29 +219,45 @@ export default async function page() {
               </div>
             </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {
               homepagefacultymembers.data.length > 0 && homepagefacultymembers.data.slice(0, 3).map((faculty: any, index: number) => (
-                <div key={index} className="relative h-96 min-w-0" style={
-                  {
-                    backgroundImage: `url(${imageUrl + faculty.attributes.image.data.attributes.url})`,
-                    backgroundSize: "cover",
-                    backgroundRepeat: "no-repeat",
-                    backgroundPosition: "center"
-                  }}>
-                  <div className="w-full h-10 left-0 bottom-0 absolute bg-gradient-to-b from-black/0 to-black/40 inline-flex flex-col justify-end items-center">
-                    <div className="self-stretch px-5 py-2 bg-Component-colors-Alpha-alpha-white-30/30  outline-Component-colors-Alpha-alpha-white-30/30 backdrop-blur-md flex flex-col justify-start items-start gap-3">
-                      <div className="self-stretch flex flex-col justify-start items-start gap-4">
-                        <div className="self-stretch justify-start text-Colors-Text-text-white text-2xl font-semibold font-['Inter'] leading-9 text-white">
-                          {faculty.attributes?.firstName}
-                          {faculty.attributes?.lastName}
-                        </div>
+                <div
+                  key={faculty.id ?? index}
+                  className="group relative isolate h-[430px] min-w-0 overflow-hidden rounded-[2rem] bg-[#f8fafc] ring-1 ring-slate-200 shadow-[0_24px_60px_-32px_rgba(16,24,40,0.28)] transition-all duration-500 hover:-translate-y-2 hover:ring-slate-300 hover:shadow-[0_32px_70px_-28px_rgba(16,24,40,0.38)]"
+                >
+                  <Image
+                    src={imageUrl + faculty.attributes.image.data.attributes.url}
+                    alt={`${faculty.attributes?.firstName ?? ""} ${faculty.attributes?.lastName ?? ""}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "contain",
+                      objectPosition: "center top",
+                    }}
+                  />
+                  <div className="absolute inset-0 rounded-[2rem] border border-slate-200/80" />
+                  
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 px-5 py-5 shadow-[0_16px_50px_-22px_rgba(16,24,40,0.35)] backdrop-blur-xl transition-all duration-500 group-hover:-translate-y-1 group-hover:border-slate-300 group-hover:bg-white">
+                      <div className="text-[18px] font-semibold leading-[30px] text-[#101828]">
+                        {faculty.attributes?.firstName}{" "}
+                        {faculty.attributes?.lastName}
                       </div>
-                      <div className="self-stretch flex flex-col justify-start items-start gap-0.5">
-                        <div className="self-stretch justify-start text-Colors-Text-text-white text-[12px] font-semibold font-['Inter'] leading-7 text-white">
-                          {faculty.attributes?.shortDesc}
-                        </div>
-                      </div>
+                      {faculty.attributes?.shortDesc &&
+                        faculty.attributes.shortDesc !== "." && (
+                          <div className="mt-3 border-t border-slate-200 pt-3">
+                            <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                              Expertise
+                            </div>
+                            <div className="text-sm font-medium leading-6 text-[#475467]">
+                              {faculty.attributes.shortDesc}
+                            </div>
+                          </div>
+                        )}
                     </div>
                   </div>
                 </div>

@@ -7,6 +7,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { imageUrl } from "@/lib/constants";
+import Image from "next/image";
 
 export default function FacultySection({ res }: any) {
     const [selectedFaculty, setSelectedFaculty] = useState<any>(null);
@@ -21,39 +22,51 @@ export default function FacultySection({ res }: any) {
         <>
             {/* ===== Faculty Grid ===== */}
             <section className="w-[90%] mx-auto">
-                <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-4 py-10">
+                <div className="grid grid-cols-1 gap-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
                     {res?.data?.length > 0 &&
                         res.data.map((faculty: any, index: number) => (
-                            <div key={index} className="flex-1 min-w-60 inline-flex flex-col justify-start items-start gap-6">
-                                <img className="self-stretch h-72 relative" src={imageUrl + faculty.attributes.image.data.attributes.url} />
-                                <div className="self-stretch flex flex-col justify-start items-start gap-6">
-                                    <div className="self-stretch flex flex-col justify-start items-start gap-4">
-                                        <div className="self-stretch flex flex-col justify-start items-start gap-1">
-                                            <div
-                                                className="self-stretch justify-start text-Colors-Text-text-primary-(900) text-xl font-semibold font-['Inter'] leading-loose">
-                                                {faculty.attributes.firstName}
-                                                {faculty.attributes.lastName}
-                                            </div>
-                                            <div
-                                                className="self-stretch justify-start text-Colors-Text-text-brand-secondary-(700) text-lg font-normal font-['Inter'] leading-7">
-                                                {faculty.attributes?.shortDesc}
-                                            </div>
+                            <div
+                                key={faculty.id ?? index}
+                                className="group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-[2rem] bg-white ring-1 ring-slate-200 shadow-[0_24px_60px_-32px_rgba(16,24,40,0.28)] transition-all duration-500 hover:-translate-y-2 hover:ring-slate-300 hover:shadow-[0_32px_70px_-28px_rgba(16,24,40,0.38)]"
+                            >
+                                <div className="relative h-[270px] shrink-0 overflow-hidden bg-[#f8fafc]">
+                                    <Image
+                                        src={imageUrl + faculty.attributes.image.data.attributes.url}
+                                        alt={`${faculty.attributes?.firstName ?? ""} ${faculty.attributes?.lastName ?? ""}`}
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                        className="object-contain object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                                        style={{
+                                            width: "100%",
+                                            height: "100%",
+                                            objectFit: "contain",
+                                            objectPosition: "center top",
+                                        }}
+                                    />
+                                </div>
+                                <div className="h-px shrink-0 bg-slate-200" />
+                                <div className="flex flex-1 items-end bg-white p-5">
+                                    <div className="w-full">
+                                        <div className="text-[18px] font-semibold leading-[30px] text-[#101828]">
+                                            {faculty.attributes.firstName}{" "}
+                                            {faculty.attributes.lastName}
                                         </div>
-                                    </div>
-                                    <div className="cursor-pointer inline-flex justify-center items-center gap-2 overflow-hidden">
-                                        <div className="justify-start text-[#2970FE] text-base font-semibold font-['Inter'] leading-normal" onClick={() => handleOpen(faculty)}>Read Bio</div>
-                                        <div className="w-5 h-5 relative overflow-hidden">
-
-                                            <div>
-                                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <g id="arrow-right">
-                                                        <path id="Icon"
-                                                            d="M4.16797 9.99999H15.8346M15.8346 9.99999L10.0013 4.16666M15.8346 9.99999L10.0013 15.8333"
-                                                            stroke="#2970FF" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round" />
-                                                    </g>
-                                                </svg>
-                                            </div>
-                                        </div>
+                                        {faculty.attributes?.shortDesc &&
+                                            faculty.attributes.shortDesc !== "." && (
+                                                <div className="mt-2 text-sm font-medium leading-6 text-[#475467]">
+                                                    {faculty.attributes.shortDesc}
+                                                </div>
+                                            )}
+                                        <button
+                                            type="button"
+                                            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#2970FE] transition-colors hover:text-[#155eef]"
+                                            onClick={() => handleOpen(faculty)}
+                                        >
+                                            Read Bio
+                                            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path d="M4.16797 9.99999H15.8346M15.8346 9.99999L10.0013 4.16666M15.8346 9.99999L10.0013 15.8333" stroke="currentColor" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -63,60 +76,59 @@ export default function FacultySection({ res }: any) {
 
             {/* ===== Dialog ===== */}
             <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent className="!fixed !inset-0 !max-w-none !translate-x-0 !translate-y-0 z-100 overflow-y-auto rounded-none border-0 bg-white p-0 sm:!inset-auto sm:!left-1/2 sm:!top-1/2 sm:!-translate-x-1/2 sm:!-translate-y-1/2 sm:!max-w-4xl sm:w-[calc(100%-2rem)] sm:max-h-[90dvh] sm:rounded-2xl">
+                <DialogContent className="!fixed !inset-0 !max-w-none !translate-x-0 !translate-y-0 z-100 overflow-y-auto rounded-none border-0 bg-white p-0 sm:!inset-auto sm:!left-1/2 sm:!top-1/2 sm:!-translate-x-1/2 sm:!-translate-y-1/2 sm:!max-w-4xl sm:w-[calc(100%-2rem)] sm:max-h-[90dvh] sm:rounded-[2rem]">
                     <DialogTitle className="sr-only">
                         {selectedFaculty
                             ? `${selectedFaculty.attributes.firstName} ${selectedFaculty.attributes.lastName} faculty profile`
                             : "Faculty profile"}
                     </DialogTitle>
-                    <div className="w-full p-4 sm:p-8">
-                        <div className="inline-flex w-full flex-col items-start justify-start gap-6">
-                            <div className="inline-flex w-full flex-col items-center justify-start gap-4 text-center sm:flex-row sm:items-start sm:gap-6 sm:text-left">
-                                <div className="relative size-24 shrink-0 rounded-full sm:size-40">
-                                    <div
-                                        className="absolute left-0 top-0 size-full overflow-hidden rounded-full shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] outline-4">
-                                        <div
-                                            className="absolute left-0 top-0 size-full rounded-full border border-Component-colors-Components-Avatars-avatar-contrast-border/10">
-                                            <img className="size-full object-cover" src={imageUrl + selectedFaculty?.attributes?.image?.data?.attributes?.url} alt="" />
+                    <div className="w-full">
+                        <div className="grid grid-cols-1 border-b border-slate-200 sm:grid-cols-[280px_1fr]">
+                            <div className="relative h-[220px] overflow-hidden bg-[#f8fafc] sm:h-[240px] sm:border-r sm:border-slate-200">
+                                {selectedFaculty?.attributes?.image?.data?.attributes?.url && (
+                                    <Image
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, 280px"
+                                        className="object-contain object-top"
+                                        src={imageUrl + selectedFaculty.attributes.image.data.attributes.url}
+                                        alt={`${selectedFaculty?.attributes?.firstName ?? ""} ${selectedFaculty?.attributes?.lastName ?? ""}`}
+                                    />
+                                )}
+                            </div>
 
-                                        </div>
-                                    </div>
+                            <div className="flex items-center p-5 sm:p-8">
+                                <div className="w-full">
+                                <div className="break-words text-2xl font-semibold leading-8 text-[#101828] sm:text-3xl sm:leading-9">
+                                    {selectedFaculty?.attributes?.firstName} {selectedFaculty?.attributes?.lastName}
                                 </div>
-                                <div className="inline-flex w-full min-w-0 flex-1 flex-col items-center justify-start gap-5 sm:items-start sm:py-8">
-                                    <div className="self-stretch inline-flex justify-start items-start gap-4 flex-wrap content-start">
-                                        <div className="inline-flex min-w-0 flex-1 flex-col items-center justify-start gap-1 sm:items-start">
-                                            <div
-                                                className="self-stretch break-words text-2xl font-semibold leading-8 text-Colors-Text-text-primary-(900) sm:text-3xl sm:leading-9">
-                                                {selectedFaculty?.attributes?.firstName} {selectedFaculty?.attributes?.lastName}</div>
-                                            <div
-                                                className="self-stretch break-words text-base font-normal leading-normal text-Colors-Text-text-tertiary-(600)">
-                                                {selectedFaculty?.attributes?.shortDesc}</div>
-
+                                {selectedFaculty?.attributes?.shortDesc &&
+                                    selectedFaculty.attributes.shortDesc !== "." && (
+                                        <div className="mt-2 break-words text-base leading-6 text-[#475467]">
+                                            {selectedFaculty.attributes.shortDesc}
                                         </div>
-                                    </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="p-5 sm:p-8">
+                            <div className="mt-6 rounded-2xl border border-slate-200 bg-[#f8fafc] p-5">
+                                <div className="text-lg font-semibold leading-7 text-[#101828]">
+                                    Teaches Course Topics
+                                </div>
+                                <div className="mt-2 text-sm leading-6 text-[#475467]">
+                                    {selectedFaculty?.attributes?.topics}
                                 </div>
                             </div>
 
-                            <div className="w-full break-words">
-                                <div className="self-stretch inline-flex flex-col justify-start items-start gap-5 border-b w-full">
-                                    <div className="self-stretch inline-flex justify-start items-start gap-4 w-full">
-                                        <div className="flex-1 self-stretch inline-flex flex-col justify-center items-start gap-1">
-                                            <div
-                                                className="self-stretch justify-start text-Colors-Text-text-primary-(900) text-lg font-semibold font-['Inter'] leading-7">
-                                                Teaches Course Topics</div>
-                                            <div className="self-stretch justify-start text-[#475467] text-sm font-normal font-['Inter'] leading-tight">{
-                                                selectedFaculty?.attributes?.topics}</div>
-                                        </div>
-                                    </div>
-                                    <div className="self-stretch h-px bg-Colors-Border-border-secondary"></div>
+                            <div className="mt-8">
+                                <div className="text-lg font-semibold leading-7 text-[#101828]">
+                                    Bio
                                 </div>
-
                                 <div
-                                    className="self-stretch justify-start text-Colors-Text-text-primary-(900) text-base font-medium font-['Inter'] leading-normal mt-10">
-                                    Bio</div>
-
-                                <div className="self-stretch justify-start text-[#475467] text-base font-normal font-['Inter'] leading-normal"
-                                    dangerouslySetInnerHTML={{ __html: selectedFaculty?.attributes?.bioData }}></div>
+                                    className="mt-3 text-base leading-7 text-[#475467]"
+                                    dangerouslySetInnerHTML={{ __html: selectedFaculty?.attributes?.bioData }}
+                                />
                             </div>
                         </div>
                     </div>
