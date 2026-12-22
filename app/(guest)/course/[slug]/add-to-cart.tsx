@@ -10,7 +10,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import moment from "moment";
 
-const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
+const AddToCardComponent = ({ courseData, instructor }: any) => {
   const [seats, setSeats] = useState(1);
   const [showShareModal, setShowShareModal] = useState(false);
 
