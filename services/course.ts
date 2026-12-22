@@ -696,6 +696,8 @@ function getCoursesDetail(slug: string) {
           webinarId
           creditsInfo
 
+          Option_live_webinar
+
           course_outline_header {
             title
             description

@@ -8,6 +8,7 @@ import { ChevronRight } from "lucide-react";
 import { toUserTZ } from '@/lib/dates';
 import Link from "next/link";
 import React, { useState } from "react";
+import moment from "moment";
 
 const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
   const [seats, setSeats] = useState(1);
@@ -16,6 +17,45 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
   const selectedCourse: any = {
     id: courseData?.id,
     attributes: courseData,
+  };
+
+  const categoryTitle = courseData?.category?.data?.attributes?.title;
+  const webinarOption = courseData?.Option_live_webinar;
+
+  const targetDate = moment(courseData?.startDate);
+  const now = moment();
+
+  const daysToGo = targetDate.diff(now, "days");
+  const hoursToGo = targetDate.diff(now, "hours");
+
+  const renderCountdownHeading = () => {
+    if (webinarOption) {
+      return (
+        <h3 className="font-bold text-white bg-black p-2 rounded" style={{ textTransform: "none" }}>
+          {webinarOption}
+        </h3>
+      );
+    }
+
+    if (categoryTitle !== "Live") return null;
+
+    if (daysToGo <= 0 && hoursToGo > 1) {
+      return <h3 className="font-bold bg-red-600 text-white p-2 rounded">{hoursToGo} hours To Go</h3>;
+    }
+
+    if (daysToGo <= 0 && hoursToGo === 1) {
+      return <h3 className="font-bold bg-red-600 text-white p-2 rounded">{hoursToGo} hour To Go</h3>;
+    }
+
+    if (hoursToGo > 0 && daysToGo === 1) {
+      return <h3 className="font-bold bg-[#2b71ff] text-white p-2 rounded">{daysToGo} Day To Go</h3>;
+    }
+
+    if (hoursToGo > 0 && daysToGo > 1) {
+      return <h3 className="font-bold bg-[#2b71ff] text-white p-2 rounded">{daysToGo} Days To Go</h3>;
+    }
+
+    return null;
   };
 
   return (
@@ -51,16 +91,20 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                 </div>
               </div>
             </div>
-            <div className="self-stretch w-[90%] text-2xl font-semibold leading-8 text-[#101828] sm:text-3xl sm:leading-[38px]">
+            <div className="self-stretch w-[90%] text-2xl font-semibold leading-8 text-[#2970fe] sm:text-3xl sm:leading-[38px]">
               {courseData?.title}
             </div>
-            <div className="pl-1 pr-2.5 py-1 rounded-full justify-start items-center gap-3 inline-flex">
-              <div className="justify-start text-gray-500 text-base font-semibold font-['Inter'] line-through leading-9">
-                ${courseData?.price * seats}
+            <div className="flex justify-start items-center gap-3.5 self-stretch w-[90%]">
+              {renderCountdownHeading()}
+              <div className="pl-1 pr-2.5 py-1 rounded-full justify-start items-center gap-3 inline-flex">
+                <div className="justify-start text-gray-500 text-base font-semibold font-['Inter'] line-through leading-9">
+                  ${courseData?.price * seats}
+                </div>
+                <div className="text-[#0e9384] text-[32px] font-semibold font-['Inter'] leading-[38px]">
+                  ${((courseData?.discount ? courseData?.discount : courseData?.price) * seats)}
+                </div>
               </div>
-              <div className="text-[#0e9384] text-[32px] font-semibold font-['Inter'] leading-[38px]">
-                ${((courseData?.discount ? courseData?.discount : courseData?.price) * seats)}
-              </div>
+
             </div>
           </div>
         </div>
@@ -107,12 +151,28 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                       <div className="flex w-full flex-col items-start justify-start gap-4">
                         <div className="flex w-full min-w-0 flex-col items-start justify-start gap-[11px]">
                           <div className="flex min-w-0 items-start gap-3">
-                            <div className="justify-center items-center flex">
-                              <div className="w-5 h-5 p-[3px] bg-[#155dee] rounded-md  shadow-[0px_0px_0px_2px_rgba(255,255,255,1.00)] justify-center items-center flex overflow-hidden">
-                                <div className="w-3.5 h-3.5 relative flex-col justify-start items-start flex overflow-hidden"></div>
-                                <input type="checkbox" name="" id="" />
-                              </div>
-                            </div>
+                            <label className="relative flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center">
+                              <input
+                                type="checkbox"
+                                name="available-date"
+                                defaultChecked
+                                className="peer absolute inset-0 h-5 w-5 cursor-pointer appearance-none rounded-[6px] border border-[#d0d5dd] bg-white checked:border-[#155dee] checked:bg-[#155dee]"
+                              />
+                              <svg
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                className="pointer-events-none relative h-3 w-3 opacity-0 peer-checked:opacity-100"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M2.25 6L4.75 8.5L9.75 3.5"
+                                  stroke="white"
+                                  strokeWidth="1.8"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </label>
                             <div className="flex min-w-0 items-start gap-3">
                               <div className="inline-flex min-w-0 flex-col items-start justify-start">
                                 <div className="w-full break-words text-sm font-normal leading-6 text-[#475467] sm:text-base">
@@ -175,7 +235,7 @@ const AddToCardComponent = ({ courseData, instructor, slug }: any) => {
                           disabled
                           className="form-control w-8 border-0 bg-transparent p-0 text-center text-2xl font-bold text-[#101828] disabled:opacity-100"
                           value={seats}
-                          onChange={() => {}}
+                          onChange={() => { }}
                         />
                         <div
                           onClick={() => setSeats(seats + 1)}
