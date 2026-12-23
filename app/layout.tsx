@@ -16,8 +16,6 @@ import ClearBrowserStorage from "@/components/shared/ClearBrowserStorage";
 const inter = Inter({ subsets: ['latin'] });
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
 
-console.log("googleAnalyticsId", googleAnalyticsId);
-
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "CPE Warehouse",

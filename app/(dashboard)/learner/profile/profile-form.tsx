@@ -87,8 +87,6 @@ const ProfileForm = () => {
 
         let res = await response.json();
 
-        console.log("User data fetched:", res);
-
         form.reset(res)
 
         setProfileImage(res.profileImage?.url);

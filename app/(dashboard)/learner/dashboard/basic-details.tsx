@@ -641,8 +641,6 @@ const BasicDetails = () => {
             const course = element?.attributes?.course?.data?.attributes;
             const usercourse = element.attributes;
 
-            console.log("Course Data:", element);
-
             if (element?.attributes?.course?.data != null) {
                 subscribedCourseIds.push(parseInt(element?.attributes?.course?.data?.id));
             }

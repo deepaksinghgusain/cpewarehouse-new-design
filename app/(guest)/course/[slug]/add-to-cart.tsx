@@ -48,11 +48,11 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
     }
 
     if (hoursToGo > 0 && daysToGo === 1) {
-      return <h3 className="font-bold bg-[#2b71ff] text-white p-2 rounded">{daysToGo} Day To Go</h3>;
+      return <h3 className="font-bold bg-[#a1a9f1] text-white p-2 rounded">{daysToGo} Day To Go</h3>;
     }
 
     if (hoursToGo > 0 && daysToGo > 1) {
-      return <h3 className="font-bold bg-[#2b71ff] text-white p-2 rounded">{daysToGo} Days To Go</h3>;
+      return <h3 className="font-bold bg-[#a1a9f1] text-white p-2 rounded">{daysToGo} Days To Go</h3>;
     }
 
     return null;
@@ -91,7 +91,7 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
                 </div>
               </div>
             </div>
-            <div className="self-stretch w-[90%] text-2xl font-semibold leading-8 text-[#2970fe] sm:text-3xl sm:leading-[38px]">
+            <div className="self-stretch w-[90%] text-2xl font-semibold leading-8 sm:text-3xl sm:leading-[38px]">
               {courseData?.title}
             </div>
             <div className="flex justify-start items-center gap-3.5 self-stretch w-[90%]">

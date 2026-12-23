@@ -11,8 +11,6 @@ const GoogleLoginForm = () => {
     const dispatch = useDispatch();
     const searchParams = useSearchParams();
 
-    console.log('Search Params:', Array.from(searchParams.entries()));
-
     useEffect(() => {
         const jwt = searchParams.get('jwt');
         const status = searchParams.get('status');
