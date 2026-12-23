@@ -31,7 +31,7 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
   const renderCountdownHeading = () => {
     if (webinarOption) {
       return (
-        <h3 className="font-bold text-white bg-black p-2 rounded" style={{ textTransform: "none" }}>
+        <h3 className="font-bold text-white bg-black px-5 py-2 rounded" style={{ textTransform: "none" }}>
           {webinarOption}
         </h3>
       );
@@ -40,19 +40,19 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
     if (categoryTitle !== "Live") return null;
 
     if (daysToGo <= 0 && hoursToGo > 1) {
-      return <h3 className="font-bold bg-red-600 text-white p-2 rounded">{hoursToGo} hours To Go</h3>;
+      return <h3 className="font-bold bg-red-600 text-white px-5 py-2 rounded">{hoursToGo} hours To Go</h3>;
     }
 
     if (daysToGo <= 0 && hoursToGo === 1) {
-      return <h3 className="font-bold bg-red-600 text-white p-2 rounded">{hoursToGo} hour To Go</h3>;
+      return <h3 className="font-bold bg-red-600 text-white px-5 py-2 rounded">{hoursToGo} hour To Go</h3>;
     }
 
     if (hoursToGo > 0 && daysToGo === 1) {
-      return <h3 className="font-bold bg-[#a1a9f1] text-white p-2 rounded">{daysToGo} Day To Go</h3>;
+      return <h3 className="font-bold bg-[#a1a9f1] text-white px-5 py-2 rounded">{daysToGo} Day To Go</h3>;
     }
 
     if (hoursToGo > 0 && daysToGo > 1) {
-      return <h3 className="font-bold bg-[#a1a9f1] text-white p-2 rounded">{daysToGo} Days To Go</h3>;
+      return <h3 className="font-bold bg-[#a1a9f1] text-white px-5 py-2 rounded">{daysToGo} Days To Go</h3>;
     }
 
     return null;
