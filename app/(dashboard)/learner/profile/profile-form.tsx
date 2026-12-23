@@ -11,7 +11,7 @@ import { Form, FormField, FormItem } from '@/components/ui/form'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { imageUrl } from "@/lib/constants";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -28,14 +28,19 @@ export const profileSchema = z.object({
     password: z.string().optional(),
     phone: z.string().optional(),
     PTIN: z.string().optional(),
-    CFPcode: z.string().optional(),
+    CFPID: z.string().optional(),
     companyName: z.string().optional(),
     address1: z.string().optional(),
     country: z.string().optional(),
     state: z.string().optional(),
     city: z.string().optional(),
-    pinCode: z.string().optional(),
-    newsletter1: z.boolean()
+    PIN: z.string().optional(),
+    newsletter1: z.boolean().refine(
+    (value) => value === true,
+    {
+        message: "You must accept the Terms and Privacy Policy",
+    }
+),
 });
 
 export type ProfileFormValues = z.infer<typeof profileSchema>;
@@ -56,7 +61,6 @@ const ProfileForm = () => {
     const countryList = Object.entries(countries.getNames("en"));
     const [show, setShow] = useState(false)
 
-    const [isPending, startTransition] = useTransition()
     const [profileImage, setProfileImage] = useState("")
     const [uploadImage, setUploadImage] = useState<any>("")
     const [imagePreview, setImagePreview] = useState("")
@@ -83,6 +87,8 @@ const ProfileForm = () => {
 
         let res = await response.json();
 
+        console.log("User data fetched:", res);
+
         form.reset(res)
 
         setProfileImage(res.profileImage?.url);
@@ -99,22 +105,20 @@ const ProfileForm = () => {
             email: "",
             password: "",
             PTIN: "",
-            CFPcode: "",
+            CFPID: "",
             companyName: "",
             address1: "",
             country: "",
             city: "",
             state: "",
-            pinCode: "",
+            PIN: "",
             newsletter1: false
         },
     });
 
 
     const onSubmit: SubmitHandler<z.infer<typeof profileSchema>> = async (values: any) => {
-
-        startTransition(async () => {
-            try {
+        try {
                 const token = localStorage.getItem("token")
                 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
                 
@@ -143,6 +147,9 @@ const ProfileForm = () => {
 
                 for (const field in values) {
                     const value = values[field];
+                    if (field === "newsletter1" && value === false) {
+                        continue;
+                    }
                     if (value !== undefined && value !== null) {
                         formData.append(field, String(value));
                     }
@@ -170,13 +177,13 @@ const ProfileForm = () => {
                     email: values.email,
                     phone: values.phone,
                     PTIN: values.PTIN,
-                    CFPcode: values.CFPcode,
+                    CFPID: values.CFPID,
                     companyName: values.companyName,
                     address1: values.address1,
                     country: values.country,
                     city: values.city,
                     state: values.state,
-                    pinCode: values.pinCode,
+                    PIN: values.PIN,
                     newsletter1: values.newsletter1,
                     profileImage: res?.data.profileImage || null,
                 };
@@ -197,8 +204,7 @@ const ProfileForm = () => {
 
                 setError(true);
                 setErrorMessage(message || "Failed to fetch. Please check your connection and try again.");
-            }
-        })
+        }
     }
 
     useEffect(() => {
@@ -573,13 +579,13 @@ const ProfileForm = () => {
                                                         <div className="self-stretch flex flex-col justify-start items-start gap-1.5">
                                                             <FieldGroup>
                                                                 <Controller
-                                                                    name="CFPcode"
+                                                                    name="CFPID"
                                                                     control={form.control}
                                                                     render={({ field, fieldState }) => (
                                                                         <Field data-invalid={fieldState.invalid}>
                                                                             <div className="justify-start items-start gap-0.5 inline-flex">
                                                                                 <FieldLabel
-                                                                                    htmlFor="CFPcode"
+                                                                                    htmlFor="CFPID"
                                                                                     className="text-[#344053] text-sm font-medium leading-tight"
                                                                                 >
                                                                                     CFP ID# (for CFP designation holders only)
@@ -589,7 +595,7 @@ const ProfileForm = () => {
                                                                             <Input
                                                                                   className="focus-visible:border-blue-500 border-gray-200 focus-visible:ring-2 focus-visible:ring-blue-500"
                                                                                 {...field}
-                                                                                id="CFPcode"
+                                                                                id="CFPID"
                                                                                 placeholder="Enter CFP ID (if applicable)"
                                                                                 aria-invalid={fieldState.invalid}
                                                                             />
@@ -823,13 +829,13 @@ const ProfileForm = () => {
                                                         <div className="self-stretch flex flex-col justify-start items-start gap-1.5">
                                                             <FieldGroup>
                                                                 <Controller
-                                                                    name="pinCode"
+                                                                    name="PIN"
                                                                     control={form.control}
                                                                     render={({ field, fieldState }) => (
                                                                         <Field data-invalid={fieldState.invalid}>
                                                                             <div className="justify-start items-start gap-0.5 inline-flex">
                                                                                 <FieldLabel
-                                                                                    htmlFor="pinCode"
+                                                                                    htmlFor="PIN"
                                                                                     className="text-[#344053] text-sm font-medium leading-tight"
                                                                                 >
                                                                                     Zip/Postal Code
@@ -863,22 +869,27 @@ const ProfileForm = () => {
                                                             name="newsletter1"
                                                             control={form.control}
                                                             render={({ field, fieldState }) => (
-                                                                <Field data-invalid={fieldState.invalid} orientation="horizontal" className="flex items-start gap-2 w-full">
-                                                                    <Checkbox
-                                                                        id="newsletter1"
-                                                                        checked={field.value}
-                                                                        onCheckedChange={(val) => field.onChange(val === true)}
-                                                                        onBlur={field.onBlur}
-                                                                        className="w-5 h-5 flex-none border-2 border-gray-400 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
-                                                                    />
-
-                                                                    <label htmlFor="newsletter1" className="text-[#475467] text-base font-normal font-['Inter'] leading-normal">
-                                                                        I accept CPE Warehouse’s{' '}
-                                                                        <span className="font-bold underline mx-1">Terms</span> and{' '}
-                                                                        <span className="font-semibold underline mx-1">Privacy Policy</span>
-                                                                    </label>
-
-                                                                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                                                                <Field data-invalid={fieldState.invalid} className="w-full">
+                                                                    <div className="flex items-start gap-2">
+                                                                        <Checkbox
+                                                                            id="newsletter1"
+                                                                            checked={field.value === true}
+                                                                            onCheckedChange={(value) => {
+                                                                                field.onChange(value === true)
+                                                                                form.clearErrors("newsletter1")
+                                                                            }}
+                                                                            onBlur={field.onBlur}
+                                                                            className="size-5 flex-none rounded-[4px] border-[1.5px] border-gray-400 [&_[data-slot=checkbox-indicator]>svg]:size-3.5 [&_[data-slot=checkbox-indicator]>svg]:text-white data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600"
+                                                                        />
+                                                                        <label htmlFor="newsletter1" className="text-[#475467] text-base font-normal font-['Inter'] leading-normal">
+                                                                            I accept CPE Warehouse’s{' '}
+                                                                            <span className="font-bold underline mx-1">Terms</span> and{' '}
+                                                                            <span className="font-semibold underline mx-1">Privacy Policy</span>
+                                                                        </label>
+                                                                    </div>
+                                                                    {fieldState.invalid && (
+                                                                                <FieldError errors={[fieldState.error]} />
+                                                                            )}
                                                                 </Field>
                                                             )}
                                                         />
@@ -891,7 +902,7 @@ const ProfileForm = () => {
                                             <div className="self-stretch pb-4 flex flex-col justify-start items-center gap-4">
                                                 <div className="self-stretch h-px bg-gray-200" />
                                                 <Button type='submit' className="rounded-full text-white cursor-pointer bg-[#2970fe] hover:bg-[#134ab7] px-5 py-3 w-full h-[50px] font-semibold font-['Inter'] leading-7  text-lg" variant="default">
-                                                    Edit Profile
+                                                     Save changes
                                                 </Button>
                                             </div>
                                         </div >
@@ -905,6 +916,7 @@ const ProfileForm = () => {
                             showCloseButton={false}
                             className="z-100 max-w-[1200px] rounded-none border-0 bg-[#f5f5f5] p-0 shadow-none"
                         >
+                            <DialogTitle className="sr-only">Profile update successful</DialogTitle>
                             <div className="relative w-full  bg-[#f5f5f5]">
                                 <DialogClose asChild>
                                     <button
@@ -943,6 +955,7 @@ const ProfileForm = () => {
                             showCloseButton={false}
                             className="z-100 max-w-[560px] rounded-[28px] border-0 bg-white p-0 shadow-[0_24px_80px_rgba(17,24,39,0.2)]"
                         >
+                             <DialogTitle className="sr-only">Profile update successful</DialogTitle>
                             <div className="relative w-full p-8 text-center">
                                 <DialogClose asChild>
                                     <button
@@ -958,12 +971,10 @@ const ProfileForm = () => {
                                     <X className="h-10 w-10 text-white" strokeWidth={3} />
                                 </div>
 
-                                <DialogHeader className="mb-2 text-center">
-                                    <DialogTitle className="text-3xl font-bold uppercase text-[#111827]">Error</DialogTitle>
-                                </DialogHeader>
-
                                 <DialogDescription className="text-base text-[#374151]">
-                                    {errorMessage}
+                                    {errorMessage.toLowerCase().includes("password")
+                                        ? "Please re-enter your password for security reasons"
+                                        : errorMessage}
                                 </DialogDescription>
 
                                 <DialogClose asChild>
