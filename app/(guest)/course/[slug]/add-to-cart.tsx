@@ -94,7 +94,7 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
             <div className="self-stretch w-[90%] text-2xl font-semibold leading-8 sm:text-3xl sm:leading-[38px]">
               {courseData?.title}
             </div>
-            <div className="flex justify-start items-center gap-3.5 self-stretch w-[90%]">
+            <div className="flex justify-start items-center gap-10 self-stretch w-[90%]">
               {renderCountdownHeading()}
               <div className="pl-1 pr-2.5 py-1 rounded-full justify-start items-center gap-3 inline-flex">
                 <div className="justify-start text-gray-500 text-base font-semibold font-['Inter'] line-through leading-9">
