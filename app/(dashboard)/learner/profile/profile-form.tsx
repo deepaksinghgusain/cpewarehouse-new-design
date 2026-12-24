@@ -241,7 +241,7 @@ const ProfileForm = () => {
                                 <div className="self-stretch flex flex-col justify-start items-stretch gap-5 lg:flex-row lg:items-start">
                                     <div className="w-16 h-16 relative ">
                                         <div className="w-16 h-16 left-0 top-0 absolute  border-[0.75px] rounded-[50%]">
-                                            <img src={imagePreview ? imagePreview : imageUrl + profileImage} className="rounded-[50%]" />
+                                            <img src={imagePreview ? imagePreview : imageUrl + profileImage} className="rounded-[50%] h-full w-full object-cover" />
                                         </div>
                                     </div>
                                     <div className="w-full flex-1 inline-flex flex-col justify-start items-start gap-4">
