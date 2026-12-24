@@ -21,10 +21,10 @@ const RegisterPage = async () => {
         <>
             <section>
                 <div className="inline-flex max-w-full justify-start items-start py-5">
-                    <Link href="/" className="inline-flex max-w-full flex-col items-start justify-start px-5">
-                       {
-                         logo &&  <img className="w-full h-full" src={ logo  } />
-                       }
+                    <Link href="/" className="w-64 sm:w-72 md:w-80 lg:w-96 pl-6 pr-5 inline-flex flex-col justify-start items-start">
+                        {
+                            logo && <img className="w-full h-auto object-contain" src={logo} />
+                        }
                     </Link>
                 </div>
             </section>

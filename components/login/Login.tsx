@@ -146,9 +146,9 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
                     <div className="grid lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 gap-4">
                         <div className="flex-col  justify-center ">
                             <div className="inline-flex justify-start items-start">
-                                <Link href="/" className="pl-6 pr-5 inline-flex flex-col justify-start items-start">
+                                <Link href="/" className="w-64 sm:w-72 md:w-80 lg:w-96 pl-6 pr-5 inline-flex flex-col justify-start items-start">
                                     {
-                                        logo && <img className="w-full h-full" src={logo} />
+                                        logo && <img className="w-full h-auto object-contain" src={logo} />
                                     }
                                 </Link>
                             </div>
@@ -288,7 +288,7 @@ const LoginPageComponent = ({ heroImageSection }: { heroImageSection: any }) => 
 
                                 <div className="self-stretch justify-center items-baseline gap-1 inline-flex">
                                     <div className="text-[#475467] text-lg font-normal font-['Inter'] leading-7">New to CPE warehouse?</div>
-                                        <div className="justify-center items-center gap-1.5 flex overflow-hidden">
+                                    <div className="justify-center items-center gap-1.5 flex overflow-hidden">
                                         <Link href={registerHref} className="text-[#2970fe] text-lg font-semibold font-['Inter'] leading-7">Sign
                                             up</Link>
                                     </div>

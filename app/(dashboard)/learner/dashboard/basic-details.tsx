@@ -15,6 +15,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { redirect } from 'next/navigation';
 import moment from 'moment';
 
+const DEFAULT_PROFILE_IMAGE = '/assets/params/images/img/default-user.png';
+
 function PastEventCard({ event }: any) {
     const [err, setErr] = useState("");
     const [isDownloadingCertificate, setIsDownloadingCertificate] = useState(false);
@@ -824,8 +826,16 @@ const BasicDetails = () => {
                                 {/* User */}
                                 <div className="flex items-center gap-4">
 
-                                    <div className="w-14 h-14 rounded-full bg-gray-200">
-                                        <img src={imageUrl + user?.profileImage?.url} />
+                                    <div className="w-14 h-14 overflow-hidden rounded-full bg-gray-200">
+                                        <img
+                                            src={user?.profileImage?.url ? imageUrl + user.profileImage.url : DEFAULT_PROFILE_IMAGE}
+                                            alt={`${user.firstName || 'User'} profile`}
+                                            className="h-full w-full object-cover"
+                                            onError={(event) => {
+                                                event.currentTarget.onerror = null;
+                                                event.currentTarget.src = DEFAULT_PROFILE_IMAGE;
+                                            }}
+                                        />
                                     </div>
 
                                     <div>
