@@ -170,7 +170,7 @@ function PastEventCard({ event }: any) {
 
                         <div className="flex items-center gap-2 text-gray-500 text-sm font-medium">
                             <img src={imageUrl + event.instructors.image.data.attributes.url} height="20" width="20" className='rounded-xl' />
-                            {event.instructors?.firstName}
+                            {event.instructors?.firstName} {event.instructors?.lastName}
                         </div>
 
                     </div>
