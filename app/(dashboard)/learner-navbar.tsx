@@ -30,10 +30,10 @@ const LearnerNavBar = () => {
         getServerMountedSnapshot,
     );
 
+
     const visibleCartItemsCount = isMounted ? cartItemsCount : 0;
-    const profileImage = isMounted && user?.profileImage?.url
-        ? `${imageUrl}${user.profileImage.url}`
-        : "https://placehold.co/29x29";
+    
+    const profileImage = isMounted && user?.profileImage?.url ? `${imageUrl}${user.profileImage.url}`: "/assets/params/images/img/default-user.png";
 
     const handleLogout = () => {
         dispatch(userLogoutRequest());
