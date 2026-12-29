@@ -61,9 +61,9 @@ const ProfileForm = () => {
     const countryList = Object.entries(countries.getNames("en"));
     const [show, setShow] = useState(false)
 
-    const [profileImage, setProfileImage] = useState("/assets/params/images/img/default-user.png")
+    const [profileImage, setProfileImage] = useState("")
     const [uploadImage, setUploadImage] = useState<any>("")
-    const [imagePreview, setImagePreview] = useState("")
+    const [imagePreview, setImagePreview] = useState("/assets/params/images/img/default-user.png")
 
     const getUserData = async () => {
         const token = localStorage.getItem("token")
