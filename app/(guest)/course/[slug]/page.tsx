@@ -527,7 +527,11 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
                                                         <div key={index}>
                                                             <div className="justify-start items-center gap-2 flex">
                                                                 <div className="w-6 h-6 relative  overflow-hidden">
-                                                                    <img src={imageUrl + list?.image?.data?.attributes?.url} alt="" />
+                                                                    <img
+                                                                        className="h-full w-full object-contain"
+                                                                        src={imageUrl + list?.image?.data?.attributes?.url}
+                                                                        alt={list.title || ""}
+                                                                    />
                                                                 </div>
                                                                 <div className="text-[#344054] text-lg font-semibold font-['Inter'] leading-7">
                                                                     {list.title}
