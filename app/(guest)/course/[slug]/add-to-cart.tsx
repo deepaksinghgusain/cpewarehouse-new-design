@@ -7,12 +7,13 @@ import { imageUrl } from "@/lib/constants";
 import { ChevronRight } from "lucide-react";
 import { toUserTZ } from '@/lib/dates';
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import moment from "moment";
 
 const AddToCardComponent = ({ courseData, instructor }: any) => {
   const [seats, setSeats] = useState(1);
   const [showShareModal, setShowShareModal] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
 
   const selectedCourse: any = {
     id: courseData?.id,
@@ -22,11 +23,17 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
   const categoryTitle = courseData?.category?.data?.attributes?.title;
   const webinarOption = courseData?.Option_live_webinar;
 
-  const targetDate = moment(courseData?.startDate);
-  const now = moment();
+  const targetDateMs = moment(courseData?.startDate).valueOf();
 
-  const daysToGo = targetDate.diff(now, "days");
-  const hoursToGo = targetDate.diff(now, "hours");
+  useEffect(() => {
+    if (!Number.isFinite(targetDateMs)) return;
+
+    const timer = window.setInterval(() => {
+      setNow(Date.now());
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, [targetDateMs]);
 
   const renderCountdownHeading = () => {
     if (webinarOption) {
@@ -39,23 +46,42 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
 
     if (categoryTitle !== "Live") return null;
 
-    if (daysToGo <= 0 && hoursToGo > 1) {
-      return <h3 className="font-bold bg-red-600 text-white px-4 py-2 rounded">{hoursToGo} hours To Go</h3>;
-    }
+    const remainingMs = targetDateMs - now;
+    if (!Number.isFinite(remainingMs) || remainingMs <= 0) return null;
 
-    if (daysToGo <= 0 && hoursToGo === 1) {
-      return <h3 className="font-bold bg-red-600 text-white px-4 py-2 rounded">{hoursToGo} hour To Go</h3>;
-    }
+    const totalSeconds = Math.floor(remainingMs / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const countdownUnits = [
+      { value: days, label: "Days" },
+      { value: hours, label: "Hours" },
+      { value: minutes, label: "Mins" },
+      { value: seconds, label: "Secs" },
+    ];
 
-    if (hoursToGo > 0 && daysToGo === 1) {
-      return <h3 className="font-bold bg-[#a1a9f1] text-white px-4 py-2 rounded">{daysToGo} Day To Go</h3>;
-    }
-
-    if (hoursToGo > 0 && daysToGo > 1) {
-      return <h3 className="font-bold bg-[#a1a9f1] text-white px-4 py-2 rounded">{daysToGo} Days To Go</h3>;
-    }
-
-    return null;
+    return (
+      <div
+        role="timer"
+        className="flex flex-nowrap items-center gap-3 sm:gap-4"
+        aria-label={`${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds to go`}
+      >
+        {countdownUnits.map((unit) => (
+          <div
+            key={unit.label}
+            className="flex h-[72px] w-[72px] shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-[#ff0066] bg-white text-[#071b4d]"
+          >
+            <span className="text-[28px] font-semibold leading-none tabular-nums">
+              {unit.value}
+            </span>
+            <span className="mt-2 text-xs font-semibold uppercase leading-none">
+              {unit.label}
+            </span>
+          </div>
+        ))}
+      </div>
+    );
   };
 
   return (
@@ -94,7 +120,7 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
             <div className="self-stretch w-[90%] text-2xl font-semibold leading-8 sm:text-3xl sm:leading-[38px]">
               {courseData?.title}
             </div>
-            <div className="flex justify-start items-center gap-10 self-stretch w-[90%]">
+            <div className="flex w-full flex-wrap items-center justify-start gap-x-10 gap-y-4 self-stretch">
               {renderCountdownHeading()}
               <div className="pl-1 pr-2.5 py-1 rounded-full justify-start items-center gap-3 inline-flex">
                 <div className="justify-start text-gray-500 text-base font-semibold font-['Inter'] line-through leading-9">
