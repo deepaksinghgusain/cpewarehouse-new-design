@@ -4,7 +4,7 @@ import React from 'react'
 import Link from 'next/link';
 
 const AboutPage = async () => {
-  const res = await getAboutus()  
+  const res = await getAboutus()
 
   let aboutFirst: any;
   let commitment: any;
@@ -23,6 +23,8 @@ const AboutPage = async () => {
     ourTeam = res?.data[0]?.attributes?.blocks.filter((res: { __component: string; }) => res.__component === 'blocks.our-team')[0]
     ourFaculty = res?.data[0]?.attributes?.blocks.filter((res: { __component: string; }) => res.__component === 'blocks.our-faculty')[0]
   }
+
+  console.log('values', values)
 
   return (
     <>
@@ -92,7 +94,7 @@ const AboutPage = async () => {
             portfolio.Section.length > 0 && portfolio.Section.map((item: any, index: number) => {
 
               if (index == 0) {
-                  return <div key={index} className="about-container-1 flex w-full flex-col items-center gap-10 px-0 py-8 sm:px-8 lg:flex-row lg:gap-24">
+                return <div key={index} className="about-container-1 flex w-full flex-col items-center gap-10 px-0 py-8 sm:px-8 lg:flex-row lg:gap-24">
                   <div className="grow shrink basis-0 flex-col justify-start items-start gap-8 inline-flex">
                     <div className="self-stretch h-[110px] flex-col justify-start items-start gap-5 flex">
                       <div className="self-stretch h-[110px] flex-col justify-start items-start gap-4 flex">
@@ -166,7 +168,7 @@ const AboutPage = async () => {
 
                       <div className="justify-center items-center gap-3 inline-flex overflow-hidden">
                         <Link href={item.link} className="text-[#db6803] text-lg font-semibold font-['Inter'] leading-7">Learn more</Link>
-                      
+
                         <div className="w-6 h-6 relative  overflow-hidden">
                           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M15.0002 15.0001V9.00005M15.0002 9.00005H9.00019M15.0002 9.00005L9.00019 14.9999M7.8 21H16.2C17.8802 21 18.7202 21 19.362 20.673C19.9265 20.3854 20.3854 19.9265 20.673 19.362C21 18.7202 21 17.8802 21 16.2V7.8C21 6.11984 21 5.27976 20.673 4.63803C20.3854 4.07354 19.9265 3.6146 19.362 3.32698C18.7202 3 17.8802 3 16.2 3H7.8C6.11984 3 5.27976 3 4.63803 3.32698C4.07354 3.6146 3.6146 4.07354 3.32698 4.63803C3 5.27976 3 6.11984 3 7.8V16.2C3 17.8802 3 18.7202 3.32698 19.362C3.6146 19.9265 4.07354 20.3854 4.63803 20.673C5.27976 21 6.11984 21 7.8 21Z" stroke="#DC6803" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -210,7 +212,7 @@ const AboutPage = async () => {
 
                       <div className="justify-center items-center gap-3 inline-flex overflow-hidden">
                         <Link href={item.link} className="text-[#db6803] text-lg font-semibold font-['Inter'] leading-7">Learn more</Link>
-                      
+
                         <div className="w-6 h-6 relative  overflow-hidden">
                           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M15.0002 15.0001V9.00005M15.0002 9.00005H9.00019M15.0002 9.00005L9.00019 14.9999M7.8 21H16.2C17.8802 21 18.7202 21 19.362 20.673C19.9265 20.3854 20.3854 19.9265 20.673 19.362C21 18.7202 21 17.8802 21 16.2V7.8C21 6.11984 21 5.27976 20.673 4.63803C20.3854 4.07354 19.9265 3.6146 19.362 3.32698C18.7202 3 17.8802 3 16.2 3H7.8C6.11984 3 5.27976 3 4.63803 3.32698C4.07354 3.6146 3.6146 4.07354 3.32698 4.63803C3 5.27976 3 6.11984 3 7.8V16.2C3 17.8802 3 18.7202 3.32698 19.362C3.6146 19.9265 4.07354 20.3854 4.63803 20.673C5.27976 21 6.11984 21 7.8 21Z" stroke="#DC6803" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -340,20 +342,24 @@ const AboutPage = async () => {
                 </div>
               ))}
 
-              <div className="self-stretch min-w-80 py-24 inline-flex flex-col justify-start items-start gap-5">
-                <div className="px-4 py-3  rounded-lg   outline-1 outline-offset-[-1px] outline-[#d0d5dd] inline-flex justify-center items-center gap-1.5 overflow-hidden">
-                  <div className="px-0.5 flex justify-center items-center">
-                    <div className="justify-start text-Component-colors-Components-Buttons-Secondary-button-secondary-fg text-base font-semibold font-['Inter'] leading-normal">Discover the Impact We've Made!</div>
-                  </div>
-                  <div className="w-5 h-5 relative overflow-hidden">
-                    <div className="w-3 h-3 left-[4.17px] absolute">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4.16797 9.99996H15.8346M15.8346 9.99996L10.0013 4.16663M15.8346 9.99996L10.0013 15.8333" stroke="#344054" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+              <Link href={values?.link?.href} className="text-[#344054] text-base font-semibold font-['Inter'] leading-normal">
+                <div className="self-stretch min-w-80 py-24 inline-flex flex-col justify-start items-start gap-5">
+                  <div className="px-4 py-3  rounded-lg   outline-1 outline-offset-[-1px] outline-[#d0d5dd] inline-flex justify-center items-center gap-1.5 overflow-hidden">
+                    <div className="px-0.5 flex justify-center items-center">
+                      <div className="justify-start text-Component-colors-Components-Buttons-Secondary-button-secondary-fg text-base font-semibold font-['Inter'] leading-normal">  {values?.link?.label}
+                      </div>
+                    </div>
+                    <div className="w-5 h-5 relative overflow-hidden">
+                      <div className="w-3 h-3 left-[4.17px] absolute">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4.16797 9.99996H15.8346M15.8346 9.99996L10.0013 4.16663M15.8346 9.99996L10.0013 15.8333" stroke="#344054" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
+
             </div>
           </div>
         </div>
@@ -398,15 +404,13 @@ const AboutPage = async () => {
             <div className="grid w-full grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {ourTeam.team.length > 0 && ourTeam.team.map((team: any, index: number) => (
                 <div
-                  className={`inline-flex w-full max-w-60 flex-col items-center justify-start gap-5 ${
-                    index === ourTeam.team.length - 1 && ourTeam.team.length % 2 === 1
+                  className={`inline-flex w-full max-w-60 flex-col items-center justify-start gap-5 ${index === ourTeam.team.length - 1 && ourTeam.team.length % 2 === 1
                       ? 'sm:justify-self-center'
                       : ''
-                  } ${
-                    index === ourTeam.team.length - 1 && ourTeam.team.length % 4 === 1
+                    } ${index === ourTeam.team.length - 1 && ourTeam.team.length % 4 === 1
                       ? 'lg:col-start-2'
                       : ''
-                  }`}
+                    }`}
                   key={index}
                 >
                   <div className="relative size-24 rounded-full">
