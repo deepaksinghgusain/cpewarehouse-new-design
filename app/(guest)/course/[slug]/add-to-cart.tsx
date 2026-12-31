@@ -70,12 +70,12 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
         {countdownUnits.map((unit) => (
           <div
             key={unit.label}
-            className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded border-[1.5px] border-[#ff0066] bg-white text-[#071b4d]"
+            className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded border-[1.5px] border-[#ff0066] bg-white text-[#071b4d]"
           >
             <span className="text-sm font-semibold leading-none tabular-nums">
               {unit.value}
             </span>
-            <span className="mt-1 text-[8px] font-semibold uppercase leading-none">
+            <span className="mt-1 text-[10px] font-semibold uppercase leading-none">
               {unit.label}
             </span>
           </div>
