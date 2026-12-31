@@ -64,18 +64,18 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
     return (
       <div
         role="timer"
-        className="flex flex-nowrap items-center gap-3 sm:gap-4"
+        className="flex flex-nowrap items-center gap-1.5 sm:gap-2"
         aria-label={`${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds to go`}
       >
         {countdownUnits.map((unit) => (
           <div
             key={unit.label}
-            className="flex h-[72px] w-[72px] shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-[#ff0066] bg-white text-[#071b4d]"
+            className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded border-[1.5px] border-[#ff0066] bg-white text-[#071b4d]"
           >
-            <span className="text-[28px] font-semibold leading-none tabular-nums">
+            <span className="text-sm font-semibold leading-none tabular-nums">
               {unit.value}
             </span>
-            <span className="mt-2 text-xs font-semibold uppercase leading-none">
+            <span className="mt-1 text-[8px] font-semibold uppercase leading-none">
               {unit.label}
             </span>
           </div>
@@ -117,7 +117,7 @@ const AddToCardComponent = ({ courseData, instructor }: any) => {
                 </div>
               </div>
             </div>
-            <div className="self-stretch w-[90%] text-2xl font-semibold leading-8 sm:text-3xl sm:leading-[38px]">
+            <div className="self-stretch w-[100%] text-2xl font-semibold leading-8 sm:text-3xl sm:leading-[38px]">
               {courseData?.title}
             </div>
             <div className="flex w-full flex-wrap items-center justify-start gap-x-10 gap-y-4 self-stretch">
