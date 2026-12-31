@@ -370,7 +370,7 @@ const AboutPage = async () => {
                   </div>
                   <div className="px-[18px] py-3 bg-[#2970fe] rounded-[28px] shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border-2 border-white justify-center items-center gap-1.5 inline-flex overflow-hidden">
                     <div className="px-0.5 justify-center items-center flex">
-                      <a href="{{ ourFaculty?.button?.href }}" className="text-white text-base font-semibold font-['Inter'] leading-normal">
+                      <a href={ourFaculty?.button?.href} className="text-white text-base font-semibold font-['Inter'] leading-normal">
                         {ourFaculty?.button?.label}</a>
                     </div>
                   </div>
