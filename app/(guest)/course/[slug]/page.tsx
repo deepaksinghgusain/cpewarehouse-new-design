@@ -526,7 +526,7 @@ const CourseLandingPage = async ({ params }: { params: Promise<{ slug: string }>
                                                     coursesDetail?.data[0]?.attributes?.includes.list.length > 0 && coursesDetail?.data[0]?.attributes?.includes.list.map((list: any, index: number) => (
                                                         <div key={index}>
                                                             <div className="justify-start items-center gap-2 flex">
-                                                                <div className="w-6 h-6 relative  overflow-hidden">
+                                                                <div className="w-10 h-10 relative  overflow-hidden">
                                                                     <img
                                                                         className="h-full w-full object-contain"
                                                                         src={imageUrl + list?.image?.data?.attributes?.url}

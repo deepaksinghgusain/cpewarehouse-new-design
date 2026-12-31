@@ -296,9 +296,9 @@ const AboutPage = async () => {
                 {
                   commitment.list.length > 0 && commitment.list.map((item: any, index: number) => (
                     <div className="flex flex-col items-center justify-center gap-4" key={index}>
-                      <div className=" p-3 bg-white rounded-[10px]  shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border border-[#e4e7ec] justify-center items-center inline-flex overflow-hidden">
-                        <div className="w-6 h-6 relative flex-col justify-start items-start flex overflow-hidden">
-                          <img src={imageUrl + item?.image?.data?.attributes.url} alt="" />
+                      <div className=" p-3 bg-white rounded-[10px]  shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] justify-center items-center inline-flex overflow-hidden">
+                        <div className="w-10 h-10 relative flex-col justify-start items-start flex overflow-hidden">
+                          <img src={imageUrl + item?.image?.data?.attributes.url} className="h-full w-full object-contain" />
                         </div>
                       </div>
                       <div className="flex flex-col items-center gap-2">
@@ -329,10 +329,10 @@ const AboutPage = async () => {
           <div className="w-full px-0 sm:px-8">
             <div className="grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {values.list.length > 0 && values.list.map((item: any, index: number) => (
-                <div className="flex-col justify-start items-start" key={index}>
-                  <div className="w-12 h-12 p-3 bg-white rounded-[10px] shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border border-[#e4e7ec] justify-center items-center inline-flex overflow-hidden">
-                    <div className="w-6 h-6 relative flex-col justify-start items-start flex overflow-hidden">
-                      <img src={imageUrl + item.image?.data?.attributes.url} alt="" />
+                <div className="flex-col justify-start items-center" key={index}>
+                  <div className="p-2 bg-white rounded-[10px] shadow-[inset_0px_0px_0px_1px_rgba(16,24,40,0.18)] border border-[#e4e7ec] justify-center items-center inline-flex overflow-hidden">
+                    <div className="w-12 h-12 relative flex-col justify-start items-center flex overflow-hidden">
+                      <img src={imageUrl + item.image?.data?.attributes.url} className="h-full w-full object-contain" />
                     </div>
                   </div>
                   <div className="self-stretch flex-col justify-start items-start gap-2 flex">
